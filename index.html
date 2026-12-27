@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موسوعة النفط التفاعلية: رحلة النفط من التكوين إلى اقتصاد المشتري</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#07080a',
+            surface: '#0e1015',
+            amberGlow: '#f59e0b',
+            amberDeep: '#d97706',
+            techBlue: '#0ea5e9',
+            techCyan: '#06b6d4',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-obsidian: #07080a;
+      --amber: #f59e0b;
+      --amber-deep: #d97706;
+      --cyan: #06b6d4;
+      --blue: #0ea5e9;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #f3f4f6;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism panels */
+    .glass-panel {
+      background: linear-gradient(145deg, rgba(20, 23, 31, 0.8), rgba(10, 12, 16, 0.92));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .glass-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.38);
+      box-shadow: 0 24px 60px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Text gradients */
+    .text-gradient-amber {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 48%, #d97706 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-blue {
+      background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 55%, #0284c7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .text-gradient-silver {
+      background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Ambient orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      opacity: 0.3;
+      z-index: 0;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #f59e0b, #fde68a);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.85);
+      z-index: 100;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .d-1 { transition-delay: 0.08s; }
+    .d-2 { transition-delay: 0.16s; }
+    .d-3 { transition-delay: 0.24s; }
+
+    /* Pipeline flow animation */
+    @keyframes flowDash {
+      to { stroke-dashoffset: -40; }
+    }
+    .pipe-flow {
+      stroke-dasharray: 10 10;
+      animation: flowDash 1.4s linear infinite;
+    }
+
+    /* Bubbles inside crude oil test tubes */
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      30% { opacity: 0.75; }
+      100% { transform: translateY(-130px) scale(1.2); opacity: 0; }
+    }
+    .bubble {
+      animation: rise var(--dur, 4s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Waves inside glass test tubes */
+    @keyframes waveShift {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-18px); }
+      100% { transform: translateX(0); }
+    }
+    .liquid-wave {
+      animation: waveShift var(--wave-speed, 4s) ease-in-out infinite;
+    }
+
+    /* Distillation tray states */
+    .tower-tray {
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tower-tray:hover, .tower-tray.active-tray {
+      transform: scale(1.025);
+      border-color: var(--tray-color, #f59e0b);
+      box-shadow: 0 0 24px var(--tray-glow, rgba(245, 158, 11, 0.35));
+    }
+
+    /* Pill buttons */
+    .pill-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(217, 119, 6, 0.14));
+      border-color: rgba(245, 158, 11, 0.65);
+      color: #fde68a;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.18);
+    }
+
+    /* Pipeline steps */
+    .pipe-step.active .step-circle {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #07080a;
+      border-color: #fde68a;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);
+    }
+
+    /* Ranking bars */
+    .rank-bar-fill {
+      width: 0%;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Custom range sliders */
+    input[type="range"] {
+      accent-color: #f59e0b;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #07080a; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-100 antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress"></div>
+
+  <!-- Navigation Header -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-obsidian/80 backdrop-blur-xl border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-obsidian" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base text-white">موسوعة النفط</div>
+          <div class="text-[10px] text-amber-400 font-medium">من التكوين إلى اقتصاد المشتري</div>
+        </div>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold text-gray-400">
+        <a href="#ch1-formation" class="hover:text-white transition-colors">التكوين</a>
+        <a href="#ch2-exploration" class="hover:text-white transition-colors">الاستكشاف</a>
+        <a href="#ch3-crude-types" class="hover:text-white transition-colors">الأنواع والمواد</a>
+        <a href="#ch4-drilling" class="hover:text-white transition-colors">الحفر والرأس</a>
+        <a href="#ch5-separation" class="hover:text-white transition-colors">العزل والأملاح</a>
+        <a href="#ch6-gas-water" class="hover:text-white transition-colors">الغاز والماء</a>
+        <a href="#ch7-logistics" class="hover:text-white transition-colors">النقل والخزانات</a>
+        <a href="#ch8-distillation" class="hover:text-white transition-colors">التقطير</a>
+        <a href="#ch9-economics" class="hover:text-white transition-colors">اقتصاد البرميل</a>
+        <a href="#ch10-rankings" class="hover:text-white transition-colors">الترتيب العالمي</a>
+        <a href="#quiz" class="hover:text-amber-300 transition-colors">الاختبار</a>
+      </nav>
+
+      <a href="#ch8-distillation" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 hover:bg-amber-500 hover:text-obsidian border border-white/10 transition-all shrink-0">
+        مختبر التقطير
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-16">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full z-0 opacity-85"></canvas>
+    <div class="orb w-[34rem] h-[34rem] bg-amber-500/25 top-[-8rem] right-[-6rem]"></div>
+    <div class="orb w-[28rem] h-[28rem] bg-sky-500/20 bottom-[-6rem] left-[-6rem]"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-obsidian/30 via-transparent to-obsidian pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border-amber-500/30 text-amber-300 text-xs sm:text-sm font-semibold mb-6 reveal active">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        موسوعة سردية وهندسية واقتصادية • 8 فصول موثقة + محاكيات تفاعلية
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.16] mb-5 reveal active">
+        <span class="text-gradient-silver">رحلة النفط</span>
+        <br />
+        <span class="text-gradient-amber">من التكوين إلى اقتصاد المشتري</span>
+      </h1>
+
+      <p class="max-w-3xl mx-auto text-sm sm:text-lg text-gray-300 leading-relaxed mb-8 reveal active d-1">
+        مرجع هندسي وتعليمي متكامل يوثق رحلة الهيدروكربونات من دفن العوالق البحرية ونوافذ الحرارة الأرضية، مروراً بالمسح الزلزالي والحفر والعزل الثلاثي وإزالة الأملاح والتقطير الجوي والفراغي، وصولاً إلى تسعير البرميل الأزرق وترتيب الدول العالمية.
+      </p>
+
+      <!-- Mandatory Dual Separate Credit Cards (Student & School) -->
+      <div class="mb-9 reveal active d-1 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
+        <div class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl glass-panel border-amber-400/45 text-amber-200 shadow-xl shadow-amber-500/15 text-lg sm:text-2xl font-black">
+          <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
+          إعداد الطالب: خطاب عمر حسين
+        </div>
+        <div class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl glass-panel border-sky-400/45 text-sky-300 shadow-xl shadow-sky-500/15 text-base sm:text-xl font-extrabold">
+          <span class="w-3 h-3 rounded-full bg-sky-400 shrink-0"></span>
+          المدرسة: إعدادية الفرات المهنية المختلطة
+        </div>
+      </div>
+
+      <!-- Quick Chapter Jump Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-9 reveal active d-2">
+        <a href="#ch1-formation" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">1. التكوين</a>
+        <a href="#ch2-exploration" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">2. الاستكشاف</a>
+        <a href="#ch3-crude-types" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">3. الأنواع والمواد</a>
+        <a href="#ch4-drilling" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">4. الحفر والرأس</a>
+        <a href="#ch5-separation" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">5. العزل والأملاح</a>
+        <a href="#ch6-gas-water" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">6. الغاز والماء</a>
+        <a href="#ch7-logistics" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">7. النقل والخزانات</a>
+        <a href="#ch8-distillation" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">8. التقطير</a>
+        <a href="#ch9-economics" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">9. اقتصاد البرميل</a>
+        <a href="#ch10-rankings" class="px-4 py-2 rounded-full text-xs font-bold glass-panel hover:border-amber-400/50 text-gray-200 transition-all">10. الترتيب العالمي</a>
+      </div>
+
+      <!-- Live Petroleum Readiness Stats -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto reveal active d-3">
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <div class="text-xs text-gray-400 mb-1">نافذة النفط الحرارية</div>
+          <div class="text-xl sm:text-2xl font-black text-amber-300 font-mono">60°–120°C</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <div class="text-xs text-gray-400 mb-1">سعة البرميل القياسي</div>
+          <div class="text-xl sm:text-2xl font-black text-sky-300 font-mono">158.987 L</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <div class="text-xs text-gray-400 mb-1">حد الملوحة المسموح للتصدير</div>
+          <div class="text-xl sm:text-2xl font-black text-emerald-300 font-mono">&lt; 10 PTB</div>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 text-center">
+          <div class="text-xs text-gray-400 mb-1">حرارة قاع برج التقطير</div>
+          <div class="text-xl sm:text-2xl font-black text-orange-300 font-mono">350°C+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 1: FORMATION & PETROLEUM SYSTEM ==================== -->
+  <section id="ch1-formation" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <p class="text-amber-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل الأول • الجيولوجيا البترولية</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">كيف يتكوّن النفط أساساً؟ (الزمن والضغط والحرارة)</h2>
+        <p class="text-gray-400 text-sm sm:text-lg leading-relaxed">
+          تبدأ القصة في أحواض بحرية فقيرة بالأكسجين تُدفن فيها العوالق العضوية لتتحول إلى <span class="text-amber-300 font-bold">كيروجين</span> ثم تخضع لـ <span class="text-amber-300 font-bold">Catagenesis</span> ضمن نافذة حرارية تحدد إن كان الناتج نفطاً سائلاً أو غازاً جافاً.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
+        <!-- Interactive Petroleum System Stage Selector -->
+        <div class="lg:col-span-5 space-y-3 reveal">
+          <div class="glass-panel rounded-3xl p-5">
+            <h3 class="text-sm font-bold text-amber-300 mb-3">اختر مرحلة النظام البترولي للاستعراض</h3>
+            <div class="space-y-2.5" id="ps-tabs">
+              <button data-ps="source" class="pill-btn active w-full text-right rounded-2xl p-3.5 border border-white/10 bg-white/5 text-sm font-bold transition-all">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span>1. الصخرة المصدرية والكيروجين (Source Rock)</span>
+                  <span class="text-[10px] font-mono text-amber-300">TOC</span>
+                </div>
+                <svg viewBox="0 0 320 46" class="w-full h-11 rounded-xl bg-black/60 border border-white/10">
+                  <rect x="0" y="0" width="320" height="22" fill="#0f172a" />
+                  <rect x="0" y="22" width="320" height="24" fill="#29190d" />
+                  <circle cx="48" cy="34" r="4" fill="#f59e0b" class="bubble" style="--dur:3.5s;" />
+                  <circle cx="115" cy="36" r="3.5" fill="#fbbf24" class="bubble" style="--dur:4s; --delay:0.7s;" />
+                  <circle cx="195" cy="33" r="4" fill="#d97706" class="bubble" style="--dur:3.8s; --delay:1.2s;" />
+                  <text x="308" y="38" fill="#fde68a" font-size="9" font-weight="bold" text-anchor="end">كيروجين + عوالق</text>
+                </svg>
+              </button>
+              <button data-ps="window" class="pill-btn w-full text-right rounded-2xl p-3.5 border border-white/10 bg-white/5 text-sm font-bold transition-all">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span>2. نافذة النفط والغاز الحرارية (Thermal Window)</span>
+                  <span class="text-[10px] font-mono text-orange-300">60–120°C</span>
+                </div>
+                <svg viewBox="0 0 320 46" class="w-full h-11 rounded-xl bg-black/60 border border-white/10">
+                  <defs>
+                    <linearGradient id="heatGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#38bdf8" />
+                      <stop offset="55%" stop-color="#f59e0b" />
+                      <stop offset="100%" stop-color="#ef4444" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="12" y="18" width="296" height="10" rx="5" fill="url(#heatGrad)" />
+                  <circle cx="165" cy="23" r="7" fill="#fef08a" stroke="#f59e0b" stroke-width="2" />
+                  <text x="65" y="13" fill="#7dd3fc" font-size="8.5" text-anchor="middle">نفط</text>
+                  <text x="265" y="13" fill="#fca5a5" font-size="8.5" text-anchor="middle">غاز جاف</text>
+                </svg>
+              </button>
+              <button data-ps="migration" class="pill-btn w-full text-right rounded-2xl p-3.5 border border-white/10 bg-white/5 text-sm font-bold transition-all">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span>3. الهجرة الأولية والثانوية (Migration)</span>
+                  <span class="text-[10px] font-mono text-sky-300">Buoyancy</span>
+                </div>
+                <svg viewBox="0 0 320 46" class="w-full h-11 rounded-xl bg-black/60 border border-white/10">
+                  <path d="M 24 40 Q 95 14 165 26 T 296 10" fill="none" stroke="#f59e0b" stroke-width="3" class="pipe-flow" />
+                  <circle cx="95" cy="22" r="4" fill="#fde68a" />
+                  <circle cx="235" cy="18" r="4" fill="#38bdf8" />
+                  <text x="308" y="40" fill="#fbbf24" font-size="8.5" font-weight="bold" text-anchor="end">صعود عبر المسام والشقوق</text>
+                </svg>
+              </button>
+              <button data-ps="trap" class="pill-btn w-full text-right rounded-2xl p-3.5 border border-white/10 bg-white/5 text-sm font-bold transition-all">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span>4. الخزان والغطاء الكتيم والمصيدة (Trap &amp; Seal)</span>
+                  <span class="text-[10px] font-mono text-emerald-300">Seal</span>
+                </div>
+                <svg viewBox="0 0 320 52" class="w-full h-12 rounded-xl bg-black/65 border border-white/10">
+                  <defs>
+                    <linearGradient id="trapMiniSeal" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#1e293b" />
+                      <stop offset="50%" stop-color="#64748b" />
+                      <stop offset="100%" stop-color="#1e293b" />
+                    </linearGradient>
+                    <linearGradient id="trapMiniOil" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#b45309" />
+                      <stop offset="50%" stop-color="#fbbf24" />
+                      <stop offset="100%" stop-color="#92400e" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M 0 18 Q 160 3 320 18 L 320 26 Q 160 12 0 26 Z" fill="url(#trapMiniSeal)" />
+                  <path d="M 92 26 Q 160 18 228 26 Q 160 30 92 26 Z" fill="rgba(125,211,252,0.75)" />
+                  <path d="M 62 31 Q 160 22 258 31 Q 160 38 62 31 Z" fill="url(#trapMiniOil)" />
+                  <path d="M 42 36 Q 160 31 278 36 Q 160 41 42 36 Z" fill="rgba(6,182,212,0.62)" />
+                  <text x="160" y="49" fill="#e2e8f0" font-size="8.2" font-weight="bold" text-anchor="middle">غاز • نفط • ماء تحت غطاء كتيم</text>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SVG Migration Diagram + Details -->
+        <div class="lg:col-span-7 reveal d-1">
+          <div class="glass-panel rounded-[2rem] p-6 sm:p-8">
+            <div id="ps-diagram" class="mb-5">
+              <svg viewBox="0 0 680 300" class="w-full h-auto rounded-2xl bg-black/70 border border-white/10">
+                <defs>
+                  <linearGradient id="overburdenGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#070b12" />
+                    <stop offset="100%" stop-color="#111827" />
+                  </linearGradient>
+                  <linearGradient id="sealRockGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1e293b" />
+                    <stop offset="50%" stop-color="#475569" />
+                    <stop offset="100%" stop-color="#1e293b" />
+                  </linearGradient>
+                  <linearGradient id="resRockGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#17253b" />
+                    <stop offset="100%" stop-color="#0b1320" />
+                  </linearGradient>
+                  <linearGradient id="gasCapGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.92" />
+                    <stop offset="100%" stop-color="#0284c7" stop-opacity="0.58" />
+                  </linearGradient>
+                  <linearGradient id="oilZoneGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#b45309" />
+                    <stop offset="50%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#92400e" />
+                  </linearGradient>
+                  <linearGradient id="brineZoneGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#0e7490" stop-opacity="0.45" />
+                  </linearGradient>
+                  <linearGradient id="sourceZoneGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2b170b" />
+                    <stop offset="100%" stop-color="#0b0705" />
+                  </linearGradient>
+                  <pattern id="saltHatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <line x1="0" y1="0" x2="0" y2="14" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+                  </pattern>
+                </defs>
+
+                <!-- Overburden -->
+                <rect x="0" y="0" width="680" height="72" fill="url(#overburdenGrad)" />
+                <text x="656" y="34" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="end">أغطية رسوبية علوية (Overburden • 1.5–2.5 km)</text>
+                <text x="24" y="34" fill="#fbbf24" font-size="10.5" font-mono font-weight="bold">~65°C</text>
+
+                <!-- Seal / Cap Rock (Salt or Shale Anticline) -->
+                <path d="M 0 92 Q 340 36 680 92 L 680 128 Q 340 74 0 128 Z" fill="url(#sealRockGrad)" stroke="#94a3b8" stroke-width="1.4" />
+                <path d="M 0 92 Q 340 36 680 92 L 680 128 Q 340 74 0 128 Z" fill="url(#saltHatch)" />
+                <rect x="468" y="54" width="194" height="22" rx="6" fill="rgba(7,8,10,0.78)" stroke="rgba(226,232,240,0.28)" />
+                <text x="565" y="69" fill="#f8fafc" font-size="10.5" font-weight="bold" text-anchor="middle">غطاء كتيم (Seal: ملح أو طفل)</text>
+
+                <!-- Reservoir Rock (Porous Sandstone / Carbonate) -->
+                <path d="M 0 162 Q 340 94 680 162 L 680 222 Q 340 156 0 222 Z" fill="url(#resRockGrad)" stroke="#334155" stroke-width="1.4" />
+
+                <!-- Brine / Aquifer Leg -->
+                <path d="M 88 166 Q 340 132 592 166 Q 340 198 88 166 Z" fill="url(#brineZoneGrad)" />
+
+                <!-- Oil Accumulation Zone -->
+                <path d="M 156 144 Q 340 112 524 144 Q 340 166 156 144 Z" fill="url(#oilZoneGrad)" stroke="#fde68a" stroke-width="0.9" />
+
+                <!-- Free Gas Cap -->
+                <path d="M 232 124 Q 340 100 448 124 Q 340 134 232 124 Z" fill="url(#gasCapGrad)" stroke="#e0f2fe" stroke-width="0.8" />
+
+                <!-- Source Rock -->
+                <rect x="0" y="222" width="680" height="78" fill="url(#sourceZoneGrad)" />
+                <line x1="0" y1="222" x2="680" y2="222" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="8 6" opacity="0.7" />
+                <text x="656" y="256" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="end">صخرة مصدرية غنية بالكربون (Source Rock • TOC &gt; 2%)</text>
+                <text x="24" y="256" fill="#f97316" font-size="10.5" font-mono font-weight="bold">~120°C</text>
+
+                <!-- Migration Pathways -->
+                <path d="M 112 236 Q 158 186 210 148" fill="none" stroke="#fbbf24" stroke-width="3.2" class="pipe-flow" />
+                <path d="M 568 236 Q 522 186 470 148" fill="none" stroke="#38bdf8" stroke-width="3.2" class="pipe-flow" />
+
+                <!-- Clear Non-Overlapping Callout Badges -->
+                <g>
+                  <rect x="288" y="103" width="104" height="17" rx="5" fill="rgba(7,8,10,0.82)" />
+                  <text x="340" y="115" fill="#e0f2fe" font-size="9.5" font-weight="bold" text-anchor="middle">غطاء غازي (Gas)</text>
+                </g>
+                <g>
+                  <rect x="268" y="133" width="144" height="18" rx="5" fill="rgba(7,8,10,0.86)" />
+                  <text x="340" y="146" fill="#fde68a" font-size="10" font-weight="bold" text-anchor="middle">نفط محصور (Oil Pool)</text>
+                </g>
+                <g>
+                  <rect x="274" y="164" width="132" height="17" rx="5" fill="rgba(7,8,10,0.82)" />
+                  <text x="340" y="176" fill="#a5f3fc" font-size="9.5" font-weight="bold" text-anchor="middle">ماء تكويني (Brine)</text>
+                </g>
+
+                <!-- Bottom Legend Bar -->
+                <rect x="16" y="271" width="648" height="22" rx="7" fill="rgba(255,255,255,0.04)" />
+                <circle cx="628" cy="282" r="4.5" fill="#38bdf8" />
+                <text x="617" y="285.5" fill="#cbd5e1" font-size="9.5" text-anchor="end">هجرة ثانوية</text>
+                <circle cx="515" cy="282" r="4.5" fill="#fbbf24" />
+                <text x="504" y="285.5" fill="#cbd5e1" font-size="9.5" text-anchor="end">مصيدة محدبة (Anticline Trap)</text>
+                <circle cx="348" cy="282" r="4.5" fill="#10b981" />
+                <text x="337" y="285.5" fill="#cbd5e1" font-size="9.5" text-anchor="end">تدرج كثافة: غاز &lt; نفط &lt; ماء</text>
+              </svg>
+            </div>
+
+            <div id="ps-title" class="text-xl sm:text-2xl font-extrabold text-white mb-2">الصخرة المصدرية والكيروجين (Source Rock)</div>
+            <p id="ps-desc" class="text-sm sm:text-base text-gray-300 leading-relaxed mb-4">
+              تتراكم العوالق البحرية في بيئات راكدة فقيرة بالأكسجين (Anoxic)، فتُحفظ من الأكسدة الكاملة وتُدفن تحت رسوبيات متلاحقة لتتحول إلى كيروجين (Type I/II للنفط، Type III للغاز).
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+                <span class="text-amber-400 font-bold">الشرط الحرج:</span>
+                <span id="ps-rule" class="text-gray-200 mr-1">تزامن تشكل المصيدة مع الهجرة قبل ضياع الهيدروكربونات.</span>
+              </div>
+              <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+                <span class="text-sky-400 font-bold">مرجع هندسي:</span>
+                <span id="ps-ref" class="text-gray-200 mr-1">TOC &gt; 1–2% مع نضج حراري (Vitrinite Reflectance).</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Luxury Laboratory Crude Oil Samples -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <!-- Sample 1: Extra Light / Condensate -->
+        <div class="glass-panel glass-hover rounded-[2rem] p-6 text-center reveal relative overflow-hidden group">
+          <div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-yellow-300/70 to-transparent"></div>
+          <div class="relative w-36 h-60 mx-auto mb-5 flex items-center justify-center">
+            <div class="absolute inset-x-5 bottom-2 h-24 rounded-full bg-yellow-400/20 blur-2xl group-hover:bg-yellow-300/35 transition-colors"></div>
+            <svg viewBox="0 0 144 242" class="w-full h-full relative z-10 drop-shadow-[0_20px_28px_rgba(0,0,0,0.72)]">
+              <defs>
+                <linearGradient id="liqExtraLightV2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.96" />
+                  <stop offset="50%" stop-color="#eab308" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#a16207" stop-opacity="0.98" />
+                </linearGradient>
+                <linearGradient id="collarGoldV2" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#78350f" />
+                  <stop offset="35%" stop-color="#fef08a" />
+                  <stop offset="70%" stop-color="#d97706" />
+                  <stop offset="100%" stop-color="#451a03" />
+                </linearGradient>
+                <clipPath id="flaskClip1">
+                  <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" />
+                </clipPath>
+              </defs>
+              <!-- Stopper & Neck -->
+              <rect x="49" y="10" width="46" height="17" rx="6" fill="url(#collarGoldV2)" />
+              <rect x="55" y="27" width="34" height="30" rx="5" fill="#0f172a" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <line x1="53" y1="56" x2="91" y2="56" stroke="#fde68a" stroke-width="2.2" />
+              <!-- Flask Body -->
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="rgba(15,23,42,0.58)" />
+              <g clip-path="url(#flaskClip1)">
+                <path class="liquid-wave" style="--wave-speed:2.2s;" d="M 6 106 Q 42 96 78 106 T 148 106 L 148 232 L 6 232 Z" fill="url(#liqExtraLightV2)" />
+                <ellipse cx="72" cy="106" rx="34" ry="4.5" fill="#fefce8" opacity="0.7" />
+                <circle class="bubble" style="--dur:2.4s; --delay:0.2s;" cx="56" cy="196" r="3.2" fill="#fefce8" />
+                <circle class="bubble" style="--dur:3.1s; --delay:0.9s;" cx="86" cy="202" r="2.3" fill="#fefce8" />
+                <!-- Refractive inner meniscus ring -->
+                <path d="M 38 192 Q 72 208 106 192" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2" />
+              </g>
+              <!-- Graduation ticks -->
+              <g stroke="rgba(255,255,255,0.35)" stroke-width="1.3">
+                <line x1="88" y1="126" x2="103" y2="126" />
+                <line x1="93" y1="154" x2="109" y2="154" />
+                <line x1="92" y1="180" x2="106" y2="180" />
+              </g>
+              <!-- Glass Contour & Specular Highlight -->
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.1" />
+              <path d="M 58 68 L 37 152 Q 33 172 42 188" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="4.5" stroke-linecap="round" opacity="0.72" />
+            </svg>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-yellow-500/15 text-yellow-300 border border-yellow-500/30 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-yellow-300"></span>API &gt; 40°
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">خفيف جداً (Condensate)</h3>
+          <p class="text-xs text-gray-400 mb-4">كهرماني ذهبي شفاف • لزوجة منخفضة جداً</p>
+          <div class="space-y-1.5 text-right">
+            <div class="flex justify-between text-[10px] text-gray-400"><span>مؤشر الانسياب</span><span class="text-yellow-300 font-mono">98%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-[98%] rounded-full bg-gradient-to-l from-yellow-300 to-amber-500"></div></div>
+          </div>
+        </div>
+
+        <!-- Sample 2: Light Sweet -->
+        <div class="glass-panel glass-hover rounded-[2rem] p-6 text-center reveal d-1 relative overflow-hidden group">
+          <div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"></div>
+          <div class="relative w-36 h-60 mx-auto mb-5 flex items-center justify-center">
+            <div class="absolute inset-x-5 bottom-2 h-24 rounded-full bg-amber-500/20 blur-2xl group-hover:bg-amber-400/35 transition-colors"></div>
+            <svg viewBox="0 0 144 242" class="w-full h-full relative z-10 drop-shadow-[0_20px_28px_rgba(0,0,0,0.72)]">
+              <defs>
+                <linearGradient id="liqLightV2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.96" />
+                  <stop offset="52%" stop-color="#d97706" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#78350f" stop-opacity="0.99" />
+                </linearGradient>
+                <clipPath id="flaskClip2">
+                  <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" />
+                </clipPath>
+              </defs>
+              <rect x="49" y="10" width="46" height="17" rx="6" fill="url(#collarGoldV2)" />
+              <rect x="55" y="27" width="34" height="30" rx="5" fill="#0f172a" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <line x1="53" y1="56" x2="91" y2="56" stroke="#fde68a" stroke-width="2.2" />
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="rgba(15,23,42,0.58)" />
+              <g clip-path="url(#flaskClip2)">
+                <path class="liquid-wave" style="--wave-speed:3.6s;" d="M 6 106 Q 42 98 78 106 T 148 106 L 148 232 L 6 232 Z" fill="url(#liqLightV2)" />
+                <ellipse cx="72" cy="106" rx="34" ry="4.5" fill="#fde68a" opacity="0.58" />
+                <circle class="bubble" style="--dur:4s; --delay:0.5s;" cx="64" cy="198" r="2.6" fill="#fde68a" />
+                <path d="M 38 192 Q 72 208 106 192" fill="none" stroke="rgba(254,243,199,0.28)" stroke-width="2" />
+              </g>
+              <g stroke="rgba(255,255,255,0.35)" stroke-width="1.3">
+                <line x1="88" y1="126" x2="103" y2="126" />
+                <line x1="93" y1="154" x2="109" y2="154" />
+                <line x1="92" y1="180" x2="106" y2="180" />
+              </g>
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.1" />
+              <path d="M 58 68 L 37 152 Q 33 172 42 188" fill="none" stroke="rgba(255,255,255,0.58)" stroke-width="4.5" stroke-linecap="round" opacity="0.68" />
+            </svg>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>API 31° – 40°
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">خفيف حلو (Light Sweet)</h3>
+          <p class="text-xs text-gray-400 mb-4">عنبري عسلي • مثل برنت وWTI</p>
+          <div class="space-y-1.5 text-right">
+            <div class="flex justify-between text-[10px] text-gray-400"><span>مؤشر الانسياب</span><span class="text-amber-300 font-mono">82%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-[82%] rounded-full bg-gradient-to-l from-amber-400 to-orange-600"></div></div>
+          </div>
+        </div>
+
+        <!-- Sample 3: Medium Crude -->
+        <div class="glass-panel glass-hover rounded-[2rem] p-6 text-center reveal d-2 relative overflow-hidden group">
+          <div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-orange-400/65 to-transparent"></div>
+          <div class="relative w-36 h-60 mx-auto mb-5 flex items-center justify-center">
+            <div class="absolute inset-x-5 bottom-2 h-24 rounded-full bg-orange-600/20 blur-2xl group-hover:bg-orange-500/30 transition-colors"></div>
+            <svg viewBox="0 0 144 242" class="w-full h-full relative z-10 drop-shadow-[0_20px_28px_rgba(0,0,0,0.72)]">
+              <defs>
+                <linearGradient id="liqMediumV2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9a3412" />
+                  <stop offset="55%" stop-color="#451a03" />
+                  <stop offset="100%" stop-color="#1c0a03" />
+                </linearGradient>
+                <clipPath id="flaskClip3">
+                  <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" />
+                </clipPath>
+              </defs>
+              <rect x="49" y="10" width="46" height="17" rx="6" fill="url(#collarGoldV2)" />
+              <rect x="55" y="27" width="34" height="30" rx="5" fill="#0f172a" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <line x1="53" y1="56" x2="91" y2="56" stroke="#fde68a" stroke-width="2.2" />
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="rgba(15,23,42,0.58)" />
+              <g clip-path="url(#flaskClip3)">
+                <path class="liquid-wave" style="--wave-speed:5.5s;" d="M 6 106 Q 42 100 78 106 T 148 106 L 148 232 L 6 232 Z" fill="url(#liqMediumV2)" />
+                <ellipse cx="72" cy="106" rx="34" ry="4" fill="#c2410c" opacity="0.52" />
+                <circle class="bubble" style="--dur:6s; --delay:0.8s;" cx="74" cy="200" r="2.2" fill="#ea580c" />
+                <path d="M 38 192 Q 72 208 106 192" fill="none" stroke="rgba(234,88,12,0.32)" stroke-width="2" />
+              </g>
+              <g stroke="rgba(255,255,255,0.35)" stroke-width="1.3">
+                <line x1="88" y1="126" x2="103" y2="126" />
+                <line x1="93" y1="154" x2="109" y2="154" />
+                <line x1="92" y1="180" x2="106" y2="180" />
+              </g>
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.1" />
+              <path d="M 58 68 L 37 152 Q 33 172 42 188" fill="none" stroke="rgba(255,255,255,0.48)" stroke-width="4.5" stroke-linecap="round" opacity="0.58" />
+            </svg>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-orange-500/15 text-orange-300 border border-orange-500/30 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-400"></span>API 22° – 31°
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">متوسط (Medium Crude)</h3>
+          <p class="text-xs text-gray-400 mb-4">بني داكن • لزوجة متوسطة</p>
+          <div class="space-y-1.5 text-right">
+            <div class="flex justify-between text-[10px] text-gray-400"><span>مؤشر الانسياب</span><span class="text-orange-300 font-mono">54%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-[54%] rounded-full bg-gradient-to-l from-orange-400 to-red-700"></div></div>
+          </div>
+        </div>
+
+        <!-- Sample 4: Heavy & Extra Heavy -->
+        <div class="glass-panel glass-hover rounded-[2rem] p-6 text-center reveal d-3 relative overflow-hidden group">
+          <div class="absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-red-400/60 to-transparent"></div>
+          <div class="relative w-36 h-60 mx-auto mb-5 flex items-center justify-center">
+            <div class="absolute inset-x-5 bottom-2 h-24 rounded-full bg-red-900/25 blur-2xl group-hover:bg-red-700/30 transition-colors"></div>
+            <svg viewBox="0 0 144 242" class="w-full h-full relative z-10 drop-shadow-[0_20px_28px_rgba(0,0,0,0.8)]">
+              <defs>
+                <linearGradient id="liqHeavyV2" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#292524" />
+                  <stop offset="55%" stop-color="#0c0a09" />
+                  <stop offset="100%" stop-color="#030304" />
+                </linearGradient>
+                <clipPath id="flaskClip4">
+                  <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" />
+                </clipPath>
+              </defs>
+              <rect x="49" y="10" width="46" height="17" rx="6" fill="url(#collarGoldV2)" />
+              <rect x="55" y="27" width="34" height="30" rx="5" fill="#0f172a" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+              <line x1="53" y1="56" x2="91" y2="56" stroke="#fde68a" stroke-width="2.2" />
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="rgba(15,23,42,0.58)" />
+              <g clip-path="url(#flaskClip4)">
+                <path class="liquid-wave" style="--wave-speed:10s;" d="M 6 106 Q 42 103 78 106 T 148 106 L 148 232 L 6 232 Z" fill="url(#liqHeavyV2)" />
+                <ellipse cx="72" cy="106" rx="34" ry="3.5" fill="#57534e" opacity="0.45" />
+                <path d="M 38 192 Q 72 208 106 192" fill="none" stroke="rgba(168,162,158,0.24)" stroke-width="2" />
+              </g>
+              <g stroke="rgba(255,255,255,0.35)" stroke-width="1.3">
+                <line x1="88" y1="126" x2="103" y2="126" />
+                <line x1="93" y1="154" x2="109" y2="154" />
+                <line x1="92" y1="180" x2="106" y2="180" />
+              </g>
+              <path d="M 55 56 L 89 56 L 116 146 Q 126 184 104 206 Q 72 222 40 206 Q 18 184 28 146 Z" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.1" />
+              <path d="M 58 68 L 37 152 Q 33 172 42 188" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="4.5" stroke-linecap="round" opacity="0.5" />
+            </svg>
+          </div>
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-red-500/15 text-red-300 border border-red-500/30 mb-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>API &lt; 22°
+          </div>
+          <h3 class="text-lg font-extrabold text-white mb-1">ثقيل وفائق الثقل</h3>
+          <p class="text-xs text-gray-400 mb-4">أسود قاتم قطراني • كبريت مرتفع</p>
+          <div class="space-y-1.5 text-right">
+            <div class="flex justify-between text-[10px] text-gray-400"><span>مؤشر الانسياب</span><span class="text-red-300 font-mono">18%</span></div>
+            <div class="h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-[18%] rounded-full bg-gradient-to-l from-red-500 to-stone-700"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparison Table -->
+      <div class="glass-panel rounded-[2rem] overflow-hidden mb-12 reveal">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse min-w-[740px]">
+            <thead>
+              <tr class="bg-white/[0.04] border-b border-white/10 text-amber-300 text-xs sm:text-sm font-bold">
+                <th class="py-4 px-5">النوع</th>
+                <th class="py-4 px-5">اللون والمظهر</th>
+                <th class="py-4 px-5">اللزوجة</th>
+                <th class="py-4 px-5">كثافة API</th>
+                <th class="py-4 px-5">نسبة الكبريت</th>
+                <th class="py-4 px-5">السعر التقريبي</th>
+                <th class="py-4 px-5">المشتقات الغالبة</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-sm">
+              <tr class="hover:bg-white/[0.03]">
+                <td class="py-4 px-5 font-bold text-yellow-300">خفيف جداً</td>
+                <td class="py-4 px-5 text-gray-200">أصفر ذهبي شفاف</td>
+                <td class="py-4 px-5 text-gray-300">منخفضة جداً</td>
+                <td class="py-4 px-5 font-mono text-white">&gt; 40°</td>
+                <td class="py-4 px-5 text-emerald-300">&lt; 0.2%</td>
+                <td class="py-4 px-5 font-bold text-emerald-300">الأعلى سعراً</td>
+                <td class="py-4 px-5 text-gray-300">بنزين، نافثا، غازات خفيفة</td>
+              </tr>
+              <tr class="hover:bg-white/[0.03]">
+                <td class="py-4 px-5 font-bold text-amber-400">خفيف حلو</td>
+                <td class="py-4 px-5 text-gray-200">بني عسلي / عنبر غامق</td>
+                <td class="py-4 px-5 text-gray-300">منخفضة وسلسة</td>
+                <td class="py-4 px-5 font-mono text-white">31° – 40°</td>
+                <td class="py-4 px-5 text-emerald-300">&lt; 0.5%</td>
+                <td class="py-4 px-5 font-bold text-amber-300">مرتفع</td>
+                <td class="py-4 px-5 text-gray-300">بنزين، وقود طائرات، ديزل</td>
+              </tr>
+              <tr class="hover:bg-white/[0.03]">
+                <td class="py-4 px-5 font-bold text-orange-400">متوسط</td>
+                <td class="py-4 px-5 text-gray-200">بني داكن جداً</td>
+                <td class="py-4 px-5 text-gray-300">متوسطة</td>
+                <td class="py-4 px-5 font-mono text-white">22° – 31°</td>
+                <td class="py-4 px-5 text-amber-300">0.5% – 2.0%</td>
+                <td class="py-4 px-5 font-bold text-gray-200">متوسط</td>
+                <td class="py-4 px-5 text-gray-300">ديزل، مازوت، زيوت</td>
+              </tr>
+              <tr class="hover:bg-white/[0.03]">
+                <td class="py-4 px-5 font-bold text-red-400">ثقيل وفائق الثقل</td>
+                <td class="py-4 px-5 text-gray-200">أسود قاتم قطراني</td>
+                <td class="py-4 px-5 text-gray-300">عالية جداً / شبه صلبة</td>
+                <td class="py-4 px-5 font-mono text-white">&lt; 22°</td>
+                <td class="py-4 px-5 text-red-400">&gt; 2.0%</td>
+                <td class="py-4 px-5 font-bold text-red-300">أقل سعراً</td>
+                <td class="py-4 px-5 text-gray-300">زيوت تشحيم، مازوت، أسفلت</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Interactive Associated Materials Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-6 reveal" id="assoc-tabs">
+        <button data-mat="gas" class="pill-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300">الغاز المصاحب</button>
+        <button data-mat="water" class="pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300">الماء التكويني (Brine)</button>
+        <button data-mat="sand" class="pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300">الرمال والشمع والأسفلتين</button>
+        <button data-mat="h2s" class="pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300">H2S و CO2</button>
+        <button data-mat="metals" class="pill-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold border border-white/10 bg-white/5 text-gray-300">المعادن والأملاح</button>
+      </div>
+
+      <div class="glass-panel rounded-[2rem] p-7 sm:p-10 reveal" id="assoc-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7">
+            <div id="mat-tag" class="inline-flex px-3.5 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-4">
+              الطور الغازي • Associated Gas
+            </div>
+            <h3 id="mat-title" class="text-2xl sm:text-4xl font-extrabold text-white mb-3">الغاز الطبيعي المصاحب</h3>
+            <p id="mat-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed mb-5">
+              مزيج من الميثان والإيثان والبروبان والبيوتان يخرج مذاباً في النفط أو كغطاء غازي فوقه، ويُستخدم للطاقة أو البتروكيماويات أو إعادة الحقن.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                <div class="text-xs font-bold text-amber-400 mb-1">الوحدة المسؤولة عن الفصل</div>
+                <div id="mat-unit" class="text-sm font-bold text-white">فواصل الطورين/الثلاثة أطوار (Separators)</div>
+              </div>
+              <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                <div class="text-xs font-bold text-sky-400 mb-1">مبدأ الفصل الهندسي</div>
+                <div id="mat-principle" class="text-sm font-bold text-white">فرق الكثافة وتخفيف الضغط</div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-black/40 border border-white/10 rounded-2xl p-6">
+            <h4 class="text-sm font-bold text-amber-300 mb-2">آلية الجهاز والرسومات الهندسية (SVG)</h4>
+            <div id="mat-diagram" class="rounded-xl bg-black/65 border border-white/10 p-2.5 mb-4 overflow-hidden"></div>
+            <p id="mat-process" class="text-sm text-gray-300 leading-relaxed mb-4">
+              يدخل الخليط إلى وعاء ضغط أفقي واسع تنخفض فيه سرعة التدفق، فتتصاعد جزيئات الغاز الخفيفة إلى القمة وتخرج عبر مصائد الرذاذ (Mist Extractor).
+            </p>
+            <div class="pt-3 border-t border-white/10 text-xs text-gray-400">
+              <span class="font-bold text-red-400">المخاطر:</span>
+              <span id="mat-risk">تذبذب الضغط في الأنابيب (Slug Flow) وخطر الانفجار وفقدان القيمة الاقتصادية.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 4: DRILLING, COMPLETION & WELLHEAD ==================== -->
+  <section id="ch4-drilling" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-amber-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل الرابع • هندسة الحفر والإكمال</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">الحفر، الإكمال، ورأس البئر وشجرة الميلاد</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          تعمل منظومة الطين ومانع الانفجار (BOP) والبطانة الإسمنتية على تأمين البئر، ثم تُثبّت شجرة الميلاد للتحكم في الجريان. انقر على أي جزء في المخطط.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 reveal">
+          <div class="glass-panel rounded-[2rem] p-6">
+            <svg viewBox="0 0 660 300" class="w-full h-auto rounded-2xl bg-black/55 border border-white/5">
+              <!-- Production Tubing & Casing -->
+              <rect x="155" y="135" width="70" height="145" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2" />
+              <rect x="175" y="135" width="30" height="145" fill="#0f172a" />
+              <line x1="190" y1="278" x2="190" y2="120" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+              <text x="190" y="293" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">أنبوب الإنتاج والبطانة</text>
+
+              <!-- Pressure/Temp Gauge (clickable) -->
+              <g data-wh="gauge" class="cursor-pointer">
+                <rect x="155" y="45" width="70" height="28" rx="6" fill="#b45309" stroke="#fde68a" stroke-width="1.5" />
+                <text x="190" y="63" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">ضغط / حرارة</text>
+              </g>
+              <rect x="178" y="73" width="24" height="62" fill="#334155" />
+
+              <!-- Master Gate Valves (clickable) -->
+              <g data-wh="gate" class="cursor-pointer">
+                <rect x="115" y="112" width="150" height="24" rx="6" fill="#475569" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="190" y="128" fill="#f8fafc" font-size="11" font-weight="bold" text-anchor="middle">صمامات البوابة الرئيسية</text>
+              </g>
+
+              <!-- Flowline to Choke -->
+              <path d="M 265 124 L 540 124" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round" />
+              <path d="M 265 124 L 540 124" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+
+              <!-- Choke Valve (clickable) -->
+              <g data-wh="choke" class="cursor-pointer">
+                <circle cx="405" cy="124" r="24" fill="#d97706" stroke="#fde68a" stroke-width="2" />
+                <text x="405" y="88" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">صمام الخنق (Choke)</text>
+              </g>
+
+              <text x="548" y="128" fill="#38bdf8" font-size="12" font-weight="bold">إلى خط التجميع</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 reveal d-1">
+          <div class="glass-panel rounded-[2rem] p-6 sm:p-8" id="wh-detail">
+            <div class="text-xs font-bold text-amber-400 mb-1">تفاصيل الجزء المحدد</div>
+            <h3 id="wh-title" class="text-2xl font-extrabold text-white mb-3">صمام الخنق (Choke Valve)</h3>
+            <p id="wh-desc" class="text-sm text-gray-300 leading-relaxed mb-5">
+              ينظم معدل الجريان ويخفض الضغط قبل خطوط التجميع، مما يمنع تآكل الأنابيب ويحافظ على استقرار المكمن ومنع إنتاج الرمال.
+            </p>
+            <div class="space-y-2 text-xs">
+              <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+                <span class="text-sky-400 font-bold">منظومة الأمان:</span>
+                <span class="text-gray-200 mr-1">مانع الانفجار (BOP) يُركب أثناء الحفر لصد التدفقات المفاجئة.</span>
+              </div>
+              <div class="bg-white/[0.03] border border-white/10 rounded-xl p-3">
+                <span class="text-amber-400 font-bold">الإكمال:</span>
+                <span class="text-gray-200 mr-1">التثقيب (Perforation) أو التحفيز لربط البئر بالطبقة المنتجة.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 5: ARTIFICIAL LIFT, 3-PHASE SEPARATOR & DESALTER ==================== -->
+  <section id="ch5-separation" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="orb w-[30rem] h-[30rem] bg-cyan-500/15 top-1/2 left-[-8rem] -translate-y-1/2"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-cyan-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل الخامس • المعالجة الأولية</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">الرفع الصناعي، العزل الثلاثي، وإزالة الأملاح</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          عند هبوط ضغط المكمن يُدعم الرفع بـ <span class="text-amber-300 font-bold">ESP</span> أو <span class="text-sky-300 font-bold">Gas Lift</span>، ثم يفصل العازل الثلاثي الأطوار وتدمج وحدة <span class="text-cyan-300 font-bold">Electrostatic Desalter</span> قطرات الماء المالحة.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 reveal">
+        <div class="glass-panel glass-hover rounded-3xl p-6">
+          <div class="text-xs font-bold text-amber-400 mb-2">01 • الرفع الصناعي</div>
+          <h3 class="text-xl font-extrabold text-white mb-2">ESP والرفع بالغاز</h3>
+          <svg viewBox="0 0 320 76" class="w-full h-auto rounded-xl bg-black/50 border border-white/10 p-1.5 mb-3">
+            <rect x="148" y="8" width="24" height="60" rx="4" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5" />
+            <line x1="160" y1="64" x2="160" y2="12" stroke="#fbbf24" stroke-width="3" class="pipe-flow" />
+            <circle cx="160" cy="48" r="9" fill="#d97706" stroke="#fde68a" stroke-width="1.2" />
+            <text x="136" y="42" fill="#fde68a" font-size="8.5" font-weight="bold" text-anchor="end">ESP / Gas</text>
+          </svg>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            المضخات الغاطسة الكهربائية ترفع السوائل مباشرة من الأعماق، بينما يحقن الرفع بالغاز فقاعات تخفف عمود السائل وتزيد معدل الإنتاج.
+          </p>
+        </div>
+        <div class="glass-panel glass-hover rounded-3xl p-6">
+          <div class="text-xs font-bold text-sky-400 mb-2">02 • العازلة الثلاثية</div>
+          <h3 class="text-xl font-extrabold text-white mb-2">صفيحة كسر الزخم ومصائد الرذاذ</h3>
+          <svg viewBox="0 0 320 76" class="w-full h-auto rounded-xl bg-black/50 border border-white/10 p-1.5 mb-3">
+            <rect x="34" y="14" width="252" height="48" rx="22" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <rect x="40" y="18" width="240" height="12" rx="8" fill="rgba(56,189,248,0.35)" />
+            <rect x="40" y="30" width="240" height="16" fill="rgba(245,158,11,0.65)" />
+            <rect x="40" y="46" width="240" height="12" rx="8" fill="rgba(6,182,212,0.55)" />
+            <text x="160" y="41" fill="#07080a" font-size="8.5" font-weight="bold" text-anchor="middle">غاز • نفط • ماء</text>
+          </svg>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            تهدّئ سرعة الجريان ليفصل الغاز للأعلى، والنفط الخام في الوسط، والماء المالح والرواسب في الأسفل بالاعتماد على الكثافة.
+          </p>
+        </div>
+        <div class="glass-panel glass-hover rounded-3xl p-6">
+          <div class="text-xs font-bold text-cyan-400 mb-2">03 • Desalter كهربائي</div>
+          <h3 class="text-xl font-extrabold text-white mb-2">غسل بالماء العذب ودمج كهربائي</h3>
+          <svg viewBox="0 0 320 76" class="w-full h-auto rounded-xl bg-black/50 border border-white/10 p-1.5 mb-3">
+            <rect x="34" y="14" width="252" height="48" rx="14" fill="#111827" stroke="#22d3ee" stroke-width="1.5" />
+            <line x1="65" y1="31" x2="255" y2="31" stroke="#fde047" stroke-width="2" stroke-dasharray="6 5" />
+            <line x1="65" y1="45" x2="255" y2="45" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 5" />
+            <text x="160" y="41" fill="#e0f2fe" font-size="8.5" font-weight="bold" text-anchor="middle">AC/DC Coalescence</text>
+          </svg>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            يُحقن ماء غسيل لإذابة الأملاح البلورية، ثم يدمج مجال جهد عالٍ القطرات لتترسب وتحمي المبادلات الحرارية وأبراج التقطير من التآكل.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 6: ASSOCIATED GAS & WATER TREATMENT ==================== -->
+  <section id="ch6-gas-water" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-emerald-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل السادس • الاستدامة والمعالجة</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">معالجة الغاز المصاحب والماء المصاحب</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          تحويل المخرجات الثانوية من عبء بيئي وميكانيكي إلى قيمة اقتصادية وحماية للمكمن.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+        <div class="glass-panel rounded-[2rem] p-7">
+          <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-3">تحلية الغاز واستخلاص NGL</div>
+          <h3 class="text-2xl font-extrabold text-white mb-3">إزالة الرطوبة و H2S و CO2</h3>
+          <svg viewBox="0 0 460 72" class="w-full h-auto rounded-xl bg-black/50 border border-white/10 p-1.5 mb-4">
+            <rect x="18" y="14" width="110" height="44" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+            <text x="73" y="40" fill="#7dd3fc" font-size="9.5" font-weight="bold" text-anchor="middle">برج الأمين (Amine)</text>
+            <path d="M 128 36 L 194 36" fill="none" stroke="#38bdf8" stroke-width="3" class="pipe-flow" />
+            <rect x="194" y="14" width="116" height="44" rx="10" fill="#111827" stroke="#facc15" stroke-width="1.5" />
+            <text x="252" y="40" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">كلاوس (Claus S)</text>
+            <path d="M 310 36 L 360 36" fill="none" stroke="#34d399" stroke-width="3" class="pipe-flow" />
+            <text x="406" y="40" fill="#6ee7b7" font-size="9.5" font-weight="bold" text-anchor="middle">NGL / غاز</text>
+          </svg>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            يُمرر الغاز عبر وحدات الأمين لإزالة الغازات الحمضية، وتُستعاد السوائل الغازية (البروبان والبيوتان)، ويُحوّل الكبريت عبر عملية كلاوس إلى منتج صناعي بدل انبعاثه.
+          </p>
+          <div class="text-xs font-mono text-amber-300 bg-black/40 border border-white/10 rounded-xl p-3">
+            المسار: تحلية وضغط ← وقود / بتروكيماويات / حقن مكمني
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-[2rem] p-7">
+          <div class="inline-flex px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 mb-3">معالجة الماء المصاحب</div>
+          <h3 class="text-2xl font-extrabold text-white mb-3">إزالة الزيت والمواد الصلبة</h3>
+          <svg viewBox="0 0 460 72" class="w-full h-auto rounded-xl bg-black/50 border border-white/10 p-1.5 mb-4">
+            <rect x="18" y="14" width="124" height="44" rx="10" fill="#0f172a" stroke="#22d3ee" stroke-width="1.5" />
+            <text x="80" y="40" fill="#67e8f9" font-size="9.5" font-weight="bold" text-anchor="middle">فصل الزيت (CPI/DAF)</text>
+            <path d="M 142 36 L 210 36" fill="none" stroke="#22d3ee" stroke-width="3" class="pipe-flow" />
+            <rect x="210" y="14" width="112" height="44" rx="10" fill="#111827" stroke="#34d399" stroke-width="1.5" />
+            <text x="266" y="40" fill="#a7f3d0" font-size="9.5" font-weight="bold" text-anchor="middle">ترشيح دقيق</text>
+            <path d="M 322 36 L 366 36" fill="none" stroke="#38bdf8" stroke-width="3" class="pipe-flow" />
+            <text x="412" y="40" fill="#7dd3fc" font-size="9.5" font-weight="bold" text-anchor="middle">حقن / بيئي</text>
+          </svg>
+          <p class="text-sm text-gray-300 leading-relaxed mb-4">
+            يُفصل الزيت المتبقي والرواسب الدقيقة من الماء التكويني قبل إعادة حقنه لدعم ضغط المكمن أو تصريفه وفق المعايير البيئية الصارمة.
+          </p>
+          <div class="text-xs font-mono text-cyan-300 bg-black/40 border border-white/10 rounded-xl p-3">
+            المسار: تنقية وفصل الزيت ← حقن مكمني / تصريف بيئي
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 7: TRANSPORT, STORAGE & LOGISTICS ==================== -->
+  <section id="ch7-logistics" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-amber-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل السابع • اللوجستيات والممرات</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">النقل، التخزين، والممرات اللوجستية</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          تُقاس الشحنات عند نقاط التحويل (Custody Transfer) وتُخزن في خزانات ذات أسقف عائمة لتقليل الفاقد التبخري قبل شحنها عبر الممرات البحرية.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+        <div class="lg:col-span-6">
+          <div class="glass-panel rounded-[2rem] p-6 relative overflow-hidden">
+            <div class="flex items-center justify-between text-[11px] font-mono text-amber-300 mb-3">
+              <span>LACT METERING • FLOATING ROOF</span>
+              <span class="text-sky-300">VLCC TERMINAL</span>
+            </div>
+            <svg viewBox="0 0 560 285" class="w-full h-auto rounded-2xl bg-black/65 border border-white/10">
+              <defs>
+                <linearGradient id="tankOilGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.82" />
+                  <stop offset="100%" stop-color="#78350f" stop-opacity="0.96" />
+                </linearGradient>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#0369a1" stop-opacity="0.45" />
+                  <stop offset="50%" stop-color="#0ea5e9" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#0284c7" stop-opacity="0.45" />
+                </linearGradient>
+              </defs>
+              <!-- Tank shell with top wind girder -->
+              <rect x="44" y="34" width="214" height="162" rx="8" fill="#0b1120" stroke="#94a3b8" stroke-width="2.5" />
+              <line x1="40" y1="48" x2="262" y2="48" stroke="#64748b" stroke-width="3" />
+              <!-- Vapor space -->
+              <rect x="47" y="50" width="208" height="44" fill="rgba(56,189,248,0.12)" />
+              <!-- Floating roof + dual rim seals -->
+              <rect x="47" y="94" width="208" height="13" rx="2" fill="#38bdf8" />
+              <rect x="42" y="92" width="12" height="17" rx="2" fill="#fde68a" />
+              <rect x="248" y="92" width="12" height="17" rx="2" fill="#fde68a" />
+              <!-- Crude inventory -->
+              <rect x="47" y="107" width="208" height="86" fill="url(#tankOilGrad)" />
+              <text x="151" y="75" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">تحكم بالأبخرة (VRU)</text>
+              <text x="151" y="154" fill="#fef3c7" font-size="11.5" font-weight="bold" text-anchor="middle">خزان بسقف عائم (IFR/EFR)</text>
+              <!-- Custody Transfer pipeline & meter -->
+              <path d="M 258 176 L 348 176 L 348 228 L 418 228" fill="none" stroke="#f59e0b" stroke-width="6" class="pipe-flow" />
+              <rect x="282" y="152" width="54" height="20" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+              <text x="309" y="165" fill="#7dd3fc" font-size="8.5" font-mono font-weight="bold" text-anchor="middle">LACT</text>
+              <!-- Marine corridor & VLCC tanker -->
+              <rect x="340" y="218" width="212" height="62" fill="url(#seaGrad)" />
+              <path d="M 378 214 L 528 214 L 544 192 L 368 192 Z" fill="#1e293b" stroke="#bae6fd" stroke-width="1.8" />
+              <rect x="476" y="164" width="38" height="28" rx="3" fill="#334155" stroke="#fde68a" stroke-width="1.2" />
+              <text x="456" y="207" fill="#fef08a" font-size="9.5" font-weight="bold" text-anchor="middle">ناقلة VLCC • ممر بحري</text>
+            </svg>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-3.5">
+          <div class="glass-panel glass-hover rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-amber-300 mb-1">الأختام المحيطية (Rim Seals) واسترجاع الأبخرة</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">تمنع تسرب الأبخرة الهيدروكربونية بين السقف العائم والجدار الفولاذي، وتعمل منظومات استرجاع الأبخرة (VRU) على تقليل الفاقد التبخري والانبعاثات والالتزام بمعايير السلامة.</p>
+          </div>
+          <div class="glass-panel glass-hover rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-sky-300 mb-1">نقاط التحويل التجاري (Custody Transfer / LACT)</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">تُعاير عدادات التدفق والكثافة والحرارة ونسبة الماء (BS&amp;W) بدقة مخبرية قبل تحميل الصهاريج أو السفن لضمان عدالة التسوية المالية بين البائع والمشتري.</p>
+          </div>
+          <div class="glass-panel glass-hover rounded-2xl p-4 sm:p-5">
+            <h3 class="font-bold text-emerald-300 mb-1">الممرات البحرية، التأمين، ومخاطر التوريد</h3>
+            <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">تؤثر سعة الناقلات (Suezmax / VLCC)، ومعدلات الشحن (Freight)، والتأمين البحري، والمضائق الاستراتيجية مباشرة في تكلفة الوصول النهائية (Landed Cost) وجدولة المصافي.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 8: DISTILLATION TOWER & YIELD SIMULATOR ==================== -->
+  <section id="ch8-distillation" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="orb w-[30rem] h-[30rem] bg-sky-600/15 top-1/3 left-[-8rem]"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-amber-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل الثامن • التقطير الجوي والفراغي</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">برج التقطير التجزيئي ومحاكي النواتج</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          يُسخّن الخام في فرن أنبوبي ثم يُفصل في برج التقطير الجوي، وتُعاد معالجة البقايا الثقيلة في برج التقطير الفراغي لإنتاج زيوت الأساس والأسفلت ولقيم التكسير.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+        <div class="lg:col-span-5 reveal">
+          <div class="glass-panel rounded-[2rem] p-6">
+            <div class="space-y-2" id="tower-trays">
+              <button data-cut="lpg" class="tower-tray active-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#38bdf8; background:rgba(56,189,248,0.14);">
+                <span class="font-bold text-sm text-white">1. غازات (LPG)</span>
+                <span class="font-mono text-xs text-sky-300">20°C • C1–C4</span>
+              </button>
+              <button data-cut="naphtha" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#22d3ee; background:rgba(34,211,238,0.12);">
+                <span class="font-bold text-sm text-white">2. نافثا (Naphtha)</span>
+                <span class="font-mono text-xs text-cyan-300">40–110°C • C5–C8</span>
+              </button>
+              <button data-cut="gasoline" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#34d399; background:rgba(52,211,153,0.12);">
+                <span class="font-bold text-sm text-white">3. بنزين (Gasoline)</span>
+                <span class="font-mono text-xs text-emerald-300">70–180°C • C5–C12</span>
+              </button>
+              <button data-cut="kerosene" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#facc15; background:rgba(250,204,21,0.12);">
+                <span class="font-bold text-sm text-white">4. كيروسين ووقود طائرات</span>
+                <span class="font-mono text-xs text-yellow-300">150–250°C • C10–C16</span>
+              </button>
+              <button data-cut="diesel" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#f59e0b; background:rgba(245,158,11,0.14);">
+                <span class="font-bold text-sm text-white">5. ديزل / سولار (Diesel)</span>
+                <span class="font-mono text-xs text-amber-300">250–340°C • C14–C20</span>
+              </button>
+              <button data-cut="lube" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#fb923c; background:rgba(251,146,60,0.14);">
+                <span class="font-bold text-sm text-white">6. زيوت تشحيم (فراغي)</span>
+                <span class="font-mono text-xs text-orange-300">300–350°C • C20–C35</span>
+              </button>
+              <button data-cut="mazut" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#f87171; background:rgba(248,113,113,0.14);">
+                <span class="font-bold text-sm text-white">7. مازوت (Fuel Oil)</span>
+                <span class="font-mono text-xs text-red-300">340–370°C • C30–C50</span>
+              </button>
+              <button data-cut="asphalt" class="tower-tray w-full rounded-xl p-3 text-right flex justify-between items-center" style="--tray-color:#ef4444; background:rgba(127,29,29,0.28);">
+                <span class="font-bold text-sm text-white">8. أسفلت / قار (فراغي)</span>
+                <span class="font-mono text-xs text-red-400">350°C+ • C50+</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 reveal d-1">
+          <div class="glass-panel rounded-[2rem] p-8 sm:p-10 min-h-[380px] flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap gap-3 mb-5">
+                <span id="cut-temp" class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">درجة الغليان: أقل من 25°C</span>
+                <span id="cut-carbon" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white/10 text-gray-200 border border-white/10">ذرات الكربون: C1 – C4</span>
+              </div>
+              <h3 id="cut-title" class="text-3xl font-extrabold text-white mb-4">غازات (LPG)</h3>
+              <!-- Dedicated SVG diagram for the active petroleum fraction -->
+              <div id="cut-diagram" class="rounded-2xl bg-black/60 border border-white/10 p-3 sm:p-4 mb-5 overflow-hidden"></div>
+              <p id="cut-desc" class="text-gray-300 text-base leading-relaxed mb-6">
+                تتصاعد أخف الجزيئات الهيدروكربونية إلى قمة البرج الباردة، وتُسَال بالضغط لسهولة النقل والاستخدام.
+              </p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-amber-400 mb-3">أبرز الاستخدامات</h4>
+              <div id="cut-uses" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-gray-200">
+                <div class="bg-white/5 border border-white/5 rounded-xl p-3">التدفئة والطهي المنزلي</div>
+                <div class="bg-white/5 border border-white/5 rounded-xl p-3">لقيم أولي للبتروكيماويات</div>
+                <div class="bg-white/5 border border-white/5 rounded-xl p-3">وقود بديل نظيف للمركبات</div>
+                <div class="bg-white/5 border border-white/5 rounded-xl p-3">القطع واللحام الصناعي</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive API Yield Estimator -->
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="text-xs font-bold text-sky-400">حاسبة تقديرية للمصفاة</div>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-white">تقدير حصص المشتقات حسب كثافة API</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="api-slider" class="text-sm font-bold text-amber-300">API:</label>
+            <input id="api-slider" type="range" min="16" max="46" value="35" class="w-44" />
+            <span id="api-value" class="font-mono text-sm font-black text-white bg-white/10 px-3 py-1 rounded-lg">35°</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4" id="yield-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 9: BARREL JOURNEY & BUYER ECONOMICS ==================== -->
+  <section id="ch9-economics" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+        <p class="text-sky-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل التاسع • البرميل واقتصاد المشتري</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">الرحلة إلى البرميل ومحاكاة تكلفة الوصول</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          تتبع مراحل التهيئة الست إلى البرميل الأزرق (158.987 لتر)، ثم احسب السعر التقديري للبرميل الواصل للمشتري (Landed Cost).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-8 reveal" id="barrel-steps">
+        <button data-step="0" class="pipe-step active glass-panel rounded-2xl p-4 text-center">
+          <div class="step-circle w-9 h-9 mx-auto rounded-full border border-white/20 flex items-center justify-center font-bold text-sm mb-2">1</div>
+          <div class="text-xs font-bold text-white">الاستخراج والرفع</div>
+        </button>
+        <button data-step="1" class="pipe-step glass-panel rounded-2xl p-4 text-center">
+          <div class="step-circle w-9 h-9 mx-auto rounded-full border border-white/20 flex items-center justify-center font-bold text-sm mb-2">2</div>
+          <div class="text-xs font-bold text-white">الفصل الأولي</div>
+        </button>
+        <button data-step="2" class="pipe-step glass-panel rounded-2xl p-4 text-center">
+          <div class="step-circle w-9 h-9 mx-auto rounded-full border border-white/20 flex items-center justify-center font-bold text-sm mb-2">3</div>
+          <div class="text-xs font-bold text-white">نزع الماء والأملاح</div>
+        </button>
+        <button data-step="3" class="pipe-step glass-panel rounded-2xl p-4 text-center">
+          <div class="step-circle w-9 h-9 mx-auto rounded-full border border-white/20 flex items-center justify-center font-bold text-sm mb-2">4</div>
+          <div class="text-xs font-bold text-white">التثبيت</div>
+        </button>
+        <button data-step="4" class="pipe-step glass-panel rounded-2xl p-4 text-center">
+          <div class="step-circle w-9 h-9 mx-auto rounded-full border border-white/20 flex items-center justify-center font-bold text-sm mb-2">5</div>
+          <div class="text-xs font-bold text-white">النقل والقياس</div>
+        </button>
+        <button data-step="5" class="pipe-step glass-panel rounded-2xl p-4 text-center">
+          <div class="step-circle w-9 h-9 mx-auto rounded-full border border-white/20 flex items-center justify-center font-bold text-sm mb-2">6</div>
+          <div class="text-xs font-bold text-white">التخزين والبرميل</div>
+        </button>
+      </div>
+
+      <div class="glass-panel rounded-[2rem] p-7 sm:p-10 mb-8 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-5">
+            <div id="step-badge" class="text-xs font-bold text-amber-400 tracking-widest">المرحلة 01 • Extraction &amp; Wellhead</div>
+            <h3 id="step-title" class="text-2xl sm:text-3xl font-extrabold text-white">الاستخراج والرفع إلى السطح</h3>
+
+            <!-- Dedicated Interactive SVG Diagram for the Active Barrel Stage -->
+            <div id="step-diagram" class="rounded-2xl bg-black/60 border border-white/10 p-3 sm:p-4 overflow-hidden"></div>
+
+            <p id="step-desc" class="text-gray-300 text-sm sm:text-base leading-relaxed">
+              يُستخرج النفط إما بالتدفق الطبيعي أو عبر الرفع الصناعي (ESP / Gas Lift)، ويمر عبر صمامات رأس البئر للتحكم في التدفق والأمان.
+            </p>
+
+            <!-- Step-by-Step Working Mechanism & Engineering Parameters -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 pt-1">
+              <div class="md:col-span-8 bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+                <div class="text-xs font-bold text-amber-300 mb-2">آلية العمل خطوة بخطوة</div>
+                <ol id="step-mechanism" class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-gray-200 leading-relaxed"></ol>
+              </div>
+              <div class="md:col-span-4 bg-white/[0.03] border border-white/10 rounded-2xl p-4 flex flex-col justify-center">
+                <div class="text-xs font-bold text-sky-400 mb-1">المعيار التشغيلي</div>
+                <div id="step-metric" class="text-sm sm:text-base font-black text-white font-mono">ESP / Gas Lift • BOP</div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-4 bg-sky-500/[0.07] border border-sky-500/25 rounded-2xl p-5 flex items-center gap-4">
+            <svg viewBox="0 0 64 80" class="w-16 h-20 shrink-0">
+              <rect x="10" y="6" width="44" height="68" rx="6" fill="#0284c7" stroke="#38bdf8" stroke-width="2" />
+              <line x1="8" y1="24" x2="56" y2="24" stroke="#7dd3fc" stroke-width="3" />
+              <line x1="8" y1="56" x2="56" y2="56" stroke="#7dd3fc" stroke-width="3" />
+              <text x="32" y="44" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">42 GAL</text>
+            </svg>
+            <div>
+              <div class="text-xs font-bold text-sky-300 mb-1">لماذا البرميل أزرق؟</div>
+              <p class="text-[11px] text-gray-300 leading-relaxed">
+                في القرن الـ19 استخدمت Standard Oil براميل زرقاء لتمييز سعتها القياسية <span class="text-white font-bold">42 جالون أمريكي (158.987 لتر)</span>، ومن هنا جاء رمز <span class="font-mono text-amber-300">bbl</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Economics Simulator -->
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-8 reveal">
+        <h3 class="text-xl font-extrabold text-white mb-5">محاكي اقتصاد المشتري (سعر البرميل الواصل)</h3>
+        <svg viewBox="0 0 640 34" class="w-full h-auto rounded-xl bg-black/50 border border-white/10 p-1 mb-5">
+          <rect id="econ-svg-fob" x="4" y="6" width="460" height="22" rx="6" fill="#f59e0b" />
+          <rect id="econ-svg-freight" x="466" y="6" width="90" height="22" rx="6" fill="#0ea5e9" />
+          <rect id="econ-svg-diff" x="558" y="6" width="78" height="22" rx="6" fill="#10b981" />
+        </svg>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-gray-300">سعر الخام المرجعي (FOB)</span>
+              <span id="econ-fob-val" class="font-mono font-bold text-amber-300">$78.0</span>
+            </div>
+            <input id="econ-fob" type="range" min="45" max="130" step="0.5" value="78" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-gray-300">الشحن البحري والتأمين</span>
+              <span id="econ-freight-val" class="font-mono font-bold text-sky-300">$4.5</span>
+            </div>
+            <input id="econ-freight" type="range" min="1" max="18" step="0.5" value="4.5" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-gray-300">فارق الجودة / التكرير</span>
+              <span id="econ-diff-val" class="font-mono font-bold text-emerald-300">$3.0</span>
+            </div>
+            <input id="econ-diff" type="range" min="-8" max="12" step="0.5" value="3" class="w-full" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-gray-400">السعر الواصل (Landed / bbl)</div>
+            <div id="econ-total" class="text-2xl font-black text-amber-300 font-mono">$85.50</div>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-gray-400">تكلفة اللتر الواحد تقريباً</div>
+            <div id="econ-liter" class="text-2xl font-black text-sky-300 font-mono">$0.54</div>
+          </div>
+          <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+            <div class="text-xs text-gray-400">قيمة شحنة 1,000,000 برميل</div>
+            <div id="econ-cargo" class="text-2xl font-black text-emerald-300 font-mono">$85.5M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CHAPTER 10: GLOBAL RANKINGS ==================== -->
+  <section id="ch10-rankings" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="orb w-[34rem] h-[34rem] bg-amber-500/15 bottom-0 left-[-8rem]"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="text-center max-w-3xl mx-auto mb-10 reveal">
+        <p class="text-amber-400 font-bold text-xs sm:text-sm tracking-widest mb-2">الفصل العاشر • الجغرافيا الاقتصادية</p>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-gradient-silver mb-4">ترتيب الدول العالمية وأثمن الخامات</h2>
+        <p class="text-gray-400 text-sm sm:text-lg">
+          مقارنة تفاعلية لأكبر الاحتياطيات المؤكدة، وأعلى الإنتاج اليومي، وأفضل الخامات جودةً.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-8 reveal" id="rank-tabs">
+        <button data-rank="reserves" class="pill-btn active px-5 py-2.5 rounded-full text-sm font-bold border border-white/10 bg-white/5 text-gray-300">أكبر الاحتياطيات المؤكدة</button>
+        <button data-rank="production" class="pill-btn px-5 py-2.5 rounded-full text-sm font-bold border border-white/10 bg-white/5 text-gray-300">أكبر الدول المنتجة يومياً</button>
+        <button data-rank="best" class="pill-btn px-5 py-2.5 rounded-full text-sm font-bold border border-white/10 bg-white/5 text-gray-300">أفضل وأثمن الخامات عالمياً</button>
+      </div>
+
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-10 reveal">
+        <!-- Interactive SVG Summary Chart for Active Ranking -->
+        <div class="mb-6 rounded-2xl bg-black/55 border border-white/10 p-4 overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs mb-3">
+            <span id="rank-chart-title" class="font-bold text-amber-300">مخطط المقارنة البصري (SVG)</span>
+            <span id="rank-chart-sub" class="font-mono text-gray-400">TOP 5</span>
+          </div>
+          <svg id="rank-svg-chart" viewBox="0 0 640 165" class="w-full h-auto"></svg>
+        </div>
+
+        <div id="rank-content" class="space-y-4"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BONUS: ENGINEERING SELF-CHECK QUIZ ==================== -->
+  <section id="quiz" class="relative py-24 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-4xl mx-auto relative z-10">
+      <div class="text-center mb-10 reveal">
+        <p class="text-emerald-400 font-bold text-xs sm:text-sm tracking-widest mb-2">اختبار ذاتي للطلبة</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-gradient-silver mb-3">تحقق من فهمك الهندسي</h2>
+        <p class="text-gray-400 text-sm sm:text-base">5 أسئلة سريعة تغطي التكوين، العزل، إزالة الأملاح، التقطير، واقتصاد البرميل.</p>
+      </div>
+
+      <div class="glass-panel rounded-[2rem] p-6 sm:p-8 reveal" id="quiz-box">
+        <div id="quiz-questions" class="space-y-6"></div>
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <button id="quiz-submit" class="px-7 py-3 rounded-full font-bold text-sm bg-gradient-to-r from-amber-400 to-amber-600 text-obsidian hover:scale-105 transition-transform">
+            احتساب النتيجة
+          </button>
+          <div id="quiz-result" class="text-sm font-bold text-amber-300"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer with Mandatory Dual Separate Credit Cards -->
+  <footer class="border-t border-white/10 py-10 px-4 text-center bg-black/50">
+    <div class="text-sm font-bold text-white mb-3">موسوعة النفط التفاعلية: رحلة النفط من التكوين إلى اقتصاد المشتري</div>
+    <div class="flex flex-wrap items-center justify-center gap-3 mb-3">
+      <span class="inline-flex items-center px-5 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs sm:text-sm font-extrabold">
+        إعداد الطالب: خطاب عمر حسين
+      </span>
+      <span class="inline-flex items-center px-5 py-2 rounded-2xl bg-sky-500/10 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-extrabold">
+        المدرسة: إعدادية الفرات المهنية المختلطة
+      </span>
+    </div>
+    <p class="text-xs text-gray-500">مرجع تعليمي تفاعلي مبني على السرد الهندسي والاقتصادي (Scrollytelling).</p>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. Scroll progress bar
+    const progressEl = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = `${h > 0 ? (window.scrollY / h) * 100 : 0}%`;
+    }, { passive: true });
+
+    // 2. Hero molecular canvas
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let nodes = [];
+    const mouse = { x: null, y: null };
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      nodes = Array.from({ length: Math.min(Math.floor((canvas.width * canvas.height) / 15000), 80) }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1.1,
+        c: Math.random() > 0.35 ? 'rgba(245, 158, 11, 0.78)' : 'rgba(14, 165, 233, 0.72)'
+      }));
+    }
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
+    window.addEventListener('mouseleave', () => { mouse.x = null; mouse.y = null; });
+    window.addEventListener('resize', resize);
+    resize();
+
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+        if (mouse.x !== null) {
+          const dx = n.x - mouse.x, dy = n.y - mouse.y, d = Math.hypot(dx, dy);
+          if (d < 130 && d > 0) { n.x += (dx / d) * 1.2; n.y += (dy / d) * 1.2; }
+        }
+        ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fillStyle = n.c; ctx.fill();
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j], dist = Math.hypot(n.x - m.x, n.y - m.y);
+          if (dist < 125) {
+            ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(245, 158, 11, ${(1 - dist / 125) * 0.16})`;
+            ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    // 3. IntersectionObserver reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('active'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 4. Chapter 1: Petroleum System tabs
+    const psData = {
+      source: {
+        title: 'الصخرة المصدرية والكيروجين (Source Rock)',
+        desc: 'تتراكم العوالق البحرية في بيئات راكدة فقيرة بالأكسجين (Anoxic)، فتُحفظ من الأكسدة الكاملة وتُدفن تحت رسوبيات متلاحقة لتتحول إلى كيروجين (Type I/II للنفط، Type III للغاز).',
+        rule: 'تزامن تشكل المصيدة مع الهجرة قبل ضياع الهيدروكربونات.',
+        ref: 'TOC > 1–2% مع نضج حراري مناسب.',
+        diagram: `
+          <svg viewBox="0 0 680 260" class="w-full h-auto rounded-2xl bg-black/55 border border-white/5">
+            <rect x="0" y="0" width="680" height="125" fill="#0b1220" />
+            <text x="655" y="34" fill="#94a3b8" font-size="12" font-weight="bold" text-anchor="end">قاع بحري فقير بالأكسجين (Anoxic Basin)</text>
+            <rect x="0" y="125" width="680" height="135" fill="#24150b" />
+            <line x1="0" y1="125" x2="680" y2="125" stroke="#f59e0b" stroke-width="2" stroke-dasharray="8 6" />
+            <circle cx="140" cy="175" r="8" fill="#f59e0b" opacity="0.85" class="bubble" style="--dur:4s;" />
+            <circle cx="290" cy="195" r="10" fill="#fbbf24" opacity="0.75" class="bubble" style="--dur:4.6s; --delay:0.8s;" />
+            <circle cx="445" cy="180" r="8" fill="#d97706" opacity="0.85" class="bubble" style="--dur:3.9s; --delay:1.4s;" />
+            <text x="340" y="232" fill="#fde68a" font-size="13" font-weight="bold" text-anchor="middle">تحوّل المادة العضوية إلى كيروجين (Kerogen) تحت الدفن والضغط</text>
+          </svg>
+        `
+      },
+      window: {
+        title: 'نافذة النفط والغاز الحرارية (Thermal Window)',
+        desc: 'تُكسر سلاسل الكيروجين تدريجياً مع العمق والحرارة (60°–120°C لنافذة النفط)، وعند تجاوز الحدود العليا تتشظى الجزيئات الطويلة إلى غاز طبيعي جاف.',
+        rule: 'الزيادة الحرارية المفرطة تحوّل السوائل إلى غاز أو جرافيت.',
+        ref: 'تدرج حراري أرضي ~25–35°C/km.',
+        diagram: `
+          <svg viewBox="0 0 680 260" class="w-full h-auto rounded-2xl bg-black/55 border border-white/5">
+            <defs>
+              <linearGradient id="winGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35" />
+                <stop offset="52%" stop-color="#f59e0b" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0.75" />
+              </linearGradient>
+            </defs>
+            <rect x="45" y="38" width="590" height="170" rx="18" fill="url(#winGrad)" stroke="rgba(255,255,255,0.18)" />
+            <line x1="45" y1="108" x2="635" y2="108" stroke="#fef08a" stroke-width="2" stroke-dasharray="10 8" />
+            <line x1="45" y1="168" x2="635" y2="168" stroke="#fca5a5" stroke-width="2" stroke-dasharray="10 8" />
+            <text x="340" y="78" fill="#e0f2fe" font-size="13" font-weight="bold" text-anchor="middle">غير ناضج (Immature - Kerogen)</text>
+            <text x="340" y="142" fill="#fef9c3" font-size="14" font-weight="bold" text-anchor="middle">نافذة النفط (60°–120°C • Oil Window)</text>
+            <text x="340" y="196" fill="#fee2e2" font-size="13" font-weight="bold" text-anchor="middle">تكسير حراري عميق ← غاز طبيعي جاف</text>
+          </svg>
+        `
+      },
+      migration: {
+        title: 'الهجرة الأولية والثانوية (Migration)',
+        desc: 'تتحرك الهيدروكربونات من الصخرة المصدرية منخفضة النفاذية (هجرة أولية) ثم تصعد عبر طبقات حاملة وشقوق (هجرة ثانوية) بفعل الطفو والضغط.',
+        rule: 'وجود مسار نفاذ مستمر يربط المصدر بالخزان.',
+        ref: 'قوى الطفو (Buoyancy) مقابل الضغوط الشعرية.',
+        diagram: `
+          <svg viewBox="0 0 680 260" class="w-full h-auto rounded-2xl bg-black/55 border border-white/5">
+            <rect x="0" y="196" width="680" height="64" fill="#1c140e" />
+            <rect x="0" y="108" width="680" height="88" fill="#1e293b" opacity="0.7" />
+            <path d="M 110 228 L 110 154 Q 110 128 210 92 L 350 48" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <path d="M 520 228 L 520 154 Q 520 128 435 92 L 350 48" fill="none" stroke="#38bdf8" stroke-width="4" class="pipe-flow" />
+            <circle cx="350" cy="48" r="16" fill="rgba(245,158,11,0.35)" stroke="#fde68a" stroke-width="2" />
+            <text x="350" y="52" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">خزان</text>
+            <text x="110" y="232" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">هجرة أولية</text>
+            <text x="520" y="232" fill="#7dd3fc" font-size="11" font-weight="bold" text-anchor="middle">هجرة ثانوية</text>
+          </svg>
+        `
+      },
+      trap: {
+        title: 'الخزان والغطاء الكتيم والمصيدة (Trap & Seal)',
+        desc: 'تستقر الموائع داخل صخرة خزان ذات مسامية ونفاذية كافية تحت غطاء كتيم (مثل الملح أو الطفل) يمنع هروبها إلى السطح، مع تدرج كثافة يفصل الغاز الحر في القمة ثم النفط ثم الماء التكويني.',
+        rule: 'سلامة الغطاء الكتيم تمنع الأكسدة والتسرب السطحي.',
+        ref: 'مصائد تركيبيّة (طيات/فوالق) أو طباقية.',
+        diagram: `
+          <svg viewBox="0 0 680 285" class="w-full h-auto rounded-2xl bg-black/70 border border-white/10">
+            <defs>
+              <linearGradient id="trapBgGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#060911" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="trapSealGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="50%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#1e293b" />
+              </linearGradient>
+              <linearGradient id="trapResGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0b1320" />
+              </linearGradient>
+              <linearGradient id="trapGasGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.65" />
+              </linearGradient>
+              <linearGradient id="trapOilGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b45309" />
+                <stop offset="50%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <linearGradient id="trapWaterGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.82" />
+                <stop offset="100%" stop-color="#0e7490" stop-opacity="0.52" />
+              </linearGradient>
+              <pattern id="trapHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
+              </pattern>
+              <pattern id="poreDots" width="16" height="16" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="5" r="1.1" fill="rgba(253,230,138,0.22)" />
+                <circle cx="12" cy="12" r="1.1" fill="rgba(125,211,252,0.22)" />
+              </pattern>
+            </defs>
+
+            <rect x="0" y="0" width="680" height="285" fill="url(#trapBgGrad)" />
+
+            <!-- Depth & Pressure Callouts -->
+            <rect x="18" y="16" width="184" height="24" rx="7" fill="rgba(15,23,42,0.85)" stroke="rgba(255,255,255,0.14)" />
+            <text x="110" y="32" fill="#cbd5e1" font-size="10.5" font-weight="bold" text-anchor="middle">مقطع مصيدة محدبة (Anticline Trap)</text>
+            <rect x="478" y="16" width="184" height="24" rx="7" fill="rgba(16,185,129,0.14)" stroke="rgba(52,211,153,0.4)" />
+            <text x="570" y="32" fill="#6ee7b7" font-size="10.5" font-weight="bold" text-anchor="middle">انحباس محكم • Zero Leakage</text>
+
+            <!-- Seal / Cap Rock -->
+            <path d="M 0 96 Q 340 34 680 96 L 680 134 Q 340 76 0 134 Z" fill="url(#trapSealGrad)" stroke="#cbd5e1" stroke-width="1.6" />
+            <path d="M 0 96 Q 340 34 680 96 L 680 134 Q 340 76 0 134 Z" fill="url(#trapHatch)" />
+            <rect x="234" y="50" width="212" height="22" rx="6" fill="rgba(7,8,10,0.85)" stroke="rgba(226,232,240,0.32)" />
+            <text x="340" y="65" fill="#f8fafc" font-size="10.5" font-weight="bold" text-anchor="middle">غطاء كتيم (Seal: ملح أو طفل)</text>
+
+            <!-- Reservoir Rock -->
+            <path d="M 0 164 Q 340 94 680 164 L 680 236 Q 340 168 0 236 Z" fill="url(#trapResGrad)" stroke="#475569" stroke-width="1.5" />
+            <path d="M 0 164 Q 340 94 680 164 L 680 236 Q 340 168 0 236 Z" fill="url(#poreDots)" />
+
+            <!-- Fluid Contacts: Gas Cap -> Oil Leg -> Brine Aquifer -->
+            <path d="M 224 128 Q 340 104 456 128 Q 340 138 224 128 Z" fill="url(#trapGasGrad)" stroke="#e0f2fe" stroke-width="1" />
+            <path d="M 148 148 Q 340 120 532 148 Q 340 168 148 148 Z" fill="url(#trapOilGrad)" stroke="#fde68a" stroke-width="1" />
+            <path d="M 76 172 Q 340 146 604 172 Q 340 198 76 172 Z" fill="url(#trapWaterGrad)" stroke="#67e8f9" stroke-width="0.9" />
+
+            <!-- Contact Lines (GOC & OWC) -->
+            <line x1="212" y1="132" x2="468" y2="132" stroke="#ffffff" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.7" />
+            <line x1="126" y1="158" x2="554" y2="158" stroke="#a5f3fc" stroke-width="1.1" stroke-dasharray="5 4" opacity="0.7" />
+
+            <!-- Clear Non-Overlapping Labels -->
+            <rect x="282" y="109" width="116" height="17" rx="5" fill="rgba(7,8,10,0.88)" />
+            <text x="340" y="121" fill="#e0f2fe" font-size="9.5" font-weight="bold" text-anchor="middle">غطاء غازي (Gas Cap)</text>
+
+            <rect x="266" y="137" width="148" height="18" rx="5" fill="rgba(7,8,10,0.9)" />
+            <text x="340" y="150" fill="#fde68a" font-size="10" font-weight="bold" text-anchor="middle">نفط محصور (Oil Column)</text>
+
+            <rect x="268" y="168" width="144" height="17" rx="5" fill="rgba(7,8,10,0.88)" />
+            <text x="340" y="180" fill="#a5f3fc" font-size="9.5" font-weight="bold" text-anchor="middle">ماء تكويني (Brine / OWC)</text>
+
+            <!-- Side Annotations -->
+            <text x="22" y="198" fill="#94a3b8" font-size="10" font-weight="bold">صخرة خزان مسامية</text>
+            <text x="658" y="198" fill="#94a3b8" font-size="10" font-weight="bold" text-anchor="end">Porosity &amp; Permeability</text>
+
+            <!-- Bottom Summary Strip -->
+            <rect x="18" y="248" width="644" height="24" rx="7" fill="rgba(255,255,255,0.05)" />
+            <text x="340" y="264" fill="#e2e8f0" font-size="10" font-weight="bold" text-anchor="middle">الترتيب حسب الكثافة: غاز (أخف) ← نفط (متوسط) ← ماء مالح (أثقل) • GOC / OWC</text>
+          </svg>
+        `
+      }
+    };
+
+    document.querySelectorAll('#ps-tabs .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ps-tabs .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const d = psData[btn.dataset.ps];
+        document.getElementById('ps-diagram').innerHTML = d.diagram;
+        document.getElementById('ps-title').textContent = d.title;
+        document.getElementById('ps-desc').textContent = d.desc;
+        document.getElementById('ps-rule').textContent = d.rule;
+        document.getElementById('ps-ref').textContent = d.ref;
+      });
+    });
+
+    // 5. Chapter 2: Exploration tabs
+    const srvData = {
+      s3d: {
+        badge: 'Vibroseis / Airgun + Geophones / Hydrophones',
+        title: 'المسح الزلزالي ثلاثي الأبعاد (3D Seismic)',
+        desc: 'يُولد نبض صوتي يرتد عند الحدود الفاصلة بين الطبقات ذات الكثافة والسرعة الصوتية المختلفة، فتبني معالجة البيانات مكعباً ثلاثياً يوضح الطيات المحدبة والصدوع والقباب الملحية.',
+        source: 'شاحنات Vibroseis على اليابسة ومدافع هوائية Airgun في البحر',
+        value: 'تقليل نسبة الآبار الجافة وتحديد مواقع الآبار الأفقية بدقة'
+      },
+      s4d: {
+        badge: 'Time-Lapse Seismic Monitoring',
+        title: 'المسح رباعي الأبعاد (4D Seismic)',
+        desc: 'إعادة المسح الزلزالي ثلاثي الأبعاد على فترات زمنية لمراقبة حركة تماس الماء والنفط والغاز داخل المكمن أثناء الإنتاج أو الحقن.',
+        source: 'مقارنة البيانات الزلزالية التاريخية بالحديثة',
+        value: 'تحسين معامل الاستخلاص وتوجيه آبار الحقن والتعويض'
+      },
+      grav: {
+        badge: 'Gravity & Magnetic Surveys',
+        title: 'قياسات الجاذبية والمغناطيسية',
+        desc: 'تُستخدم في المراحل المبكرة لتحديد سماكة الأحواض الرسوبية وعمق القاعدة البلورية عبر فروق الكثافة والخواص المغناطيسية.',
+        source: 'مسوحات جوية وبحرية وأرضية منخفضة الكلفة',
+        value: 'غربلة المساحات الشاسعة قبل تركيز المسح الزلزالي'
+      },
+      geochem: {
+        badge: 'Remote Sensing & Surface Geochemistry',
+        title: 'الاستشعار الفضائي والجيوكيمياء السطحية',
+        desc: 'رصد التسربات الهيدروكربونية الدقيقة والمؤشرات الجيولوجية السطحية لدعم نماذج الأحواض الرسوبية.',
+        source: 'تحليل عينات التربة والغازات السطحية والصور الفضائية',
+        value: 'تأكيد احتمالية وجود نظام بترولي نشط'
+      }
+    };
+
+    document.querySelectorAll('#survey-tabs .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#survey-tabs .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const s = srvData[btn.dataset.srv];
+        document.getElementById('srv-badge').textContent = s.badge;
+        document.getElementById('srv-title').textContent = s.title;
+        document.getElementById('srv-desc').textContent = s.desc;
+        document.getElementById('srv-source').textContent = s.source;
+        document.getElementById('srv-value').textContent = s.value;
+      });
+    });
+
+    // 6. Chapter 3: Associated materials tabs
+    const assocData = {
+      gas: {
+        tag: 'الطور الغازي • Associated Gas',
+        title: 'الغاز الطبيعي المصاحب',
+        desc: 'مزيج من الميثان والإيثان والبروبان والبيوتان يخرج مذاباً في النفط أو كغطاء غازي فوقه، ويُستخدم للطاقة أو البتروكيماويات أو إعادة الحقن.',
+        unit: 'فواصل الطورين/الثلاثة أطوار (Separators)',
+        principle: 'فرق الكثافة وتخفيف الضغط',
+        process: 'يدخل الخليط إلى وعاء ضغط أفقي واسع تنخفض فيه سرعة التدفق، فتتصاعد جزيئات الغاز الخفيفة إلى القمة وتخرج عبر مصائد الرذاذ (Mist Extractor).',
+        risk: 'تذبذب الضغط في الأنابيب (Slug Flow) وخطر الانفجار وفقدان القيمة الاقتصادية.',
+        diagram: `
+          <svg viewBox="0 0 460 140" class="w-full h-auto">
+            <path d="M 10 72 L 82 72" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <rect x="82" y="24" width="250" height="94" rx="38" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <path d="M 98 56 Q 207 48 316 56 L 316 34 Q 207 26 98 34 Z" fill="rgba(56,189,248,0.32)" />
+            <rect x="90" y="56" width="234" height="54" fill="rgba(245,158,11,0.45)" rx="12" />
+            <rect x="284" y="34" width="18" height="22" rx="3" fill="#0284c7" stroke="#bae6fd" stroke-width="1" />
+            <text x="195" y="47" fill="#bae6fd" font-size="9.5" font-weight="bold" text-anchor="middle">فصل الغاز + Mist Extractor</text>
+            <text x="207" y="88" fill="#07080a" font-size="10" font-weight="bold" text-anchor="middle">طور النفط الخام</text>
+            <path d="M 293 24 L 293 10 L 446 10" fill="none" stroke="#38bdf8" stroke-width="3.5" class="pipe-flow" />
+            <text x="395" y="26" fill="#7dd3fc" font-size="9" font-weight="bold" text-anchor="middle">غاز جاف للضغط</text>
+          </svg>
+        `
+      },
+      water: {
+        tag: 'الطور المائي • Formation Water / Brine',
+        title: 'الماء التكويني المالح (Brine)',
+        desc: 'ماء جوفي عالي الملوحة يرافق النفط ويكوّن مستحلبات دقيقة تحتاج لكسر كيميائي وحراري وكهروستاتيكي.',
+        unit: 'العازلة الثلاثية + Desalter كهربائي',
+        principle: 'الترسيب ودمج القطرات بالمجال الكهربائي',
+        process: 'تُضاف مواد كيميائية كاسرة للاستحلاب مع تسخين وماء غسيل عذب لتجميع قطرات الماء المالحة وترسيبها.',
+        risk: 'تآكل الأنابيب والمبادلات الحرارية وتكلس الأملاح.',
+        diagram: `
+          <svg viewBox="0 0 460 140" class="w-full h-auto">
+            <path d="M 10 68 L 88 68" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <rect x="88" y="22" width="265" height="96" rx="38" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+            <rect x="96" y="30" width="249" height="44" fill="rgba(245,158,11,0.58)" rx="16" />
+            <path d="M 96 74 L 345 74 Q 336 114 220 116 Q 104 114 96 74 Z" fill="rgba(6,182,212,0.55)" />
+            <text x="220" y="54" fill="#07080a" font-size="10" font-weight="bold" text-anchor="middle">نفط منزوع الماء تدريجياً</text>
+            <text x="220" y="98" fill="#cffafe" font-size="10" font-weight="bold" text-anchor="middle">طبقة الماء المالح (Brine)</text>
+            <path d="M 250 116 L 250 134 L 446 134" fill="none" stroke="#22d3ee" stroke-width="3.5" class="pipe-flow" />
+            <text x="398" y="124" fill="#67e8f9" font-size="9" font-weight="bold" text-anchor="middle">إلى المعالجة / الحقن</text>
+          </svg>
+        `
+      },
+      sand: {
+        tag: 'الطور الصلب • BS&W / Wax / Asphaltenes',
+        title: 'الرمال والشمع والأسفلتين',
+        desc: 'مواد صلبة وشبه صلبة تتأثر بحرارة المكمن والضغط وتسبب تعرية أو انسداداً في الآبار والأنابيب.',
+        unit: 'المصافي الهيدروسيكلونية وأحواض الترسيب',
+        principle: 'الطرد المركزي والترسيب والتحكم الحراري',
+        process: 'فصل الرمال ميكانيكياً عبر دوامة هيدروسيكلونية تدفع الذرات الثقيلة للجدار الخارجي، والسيطرة على الشمع والأسفلتين بالحقن الحراري/الكيميائي.',
+        risk: 'تآكل الصمامات والمضخات وانسداد خطوط التجميع.',
+        diagram: `
+          <svg viewBox="0 0 460 140" class="w-full h-auto">
+            <path d="M 10 42 L 130 42" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <polygon points="120,24 260,24 218,102 162,102" fill="#111827" stroke="#a8a29e" stroke-width="2" />
+            <path d="M 155 48 Q 190 36 224 48 Q 190 66 155 48" fill="none" stroke="#fbbf24" stroke-width="2.5" class="pipe-flow" />
+            <path d="M 145 24 L 145 10 L 446 10" fill="none" stroke="#34d399" stroke-width="3.5" class="pipe-flow" />
+            <text x="372" y="25" fill="#6ee7b7" font-size="9" font-weight="bold" text-anchor="middle">تيار نظيف من الرمال</text>
+            <path d="M 190 102 L 190 132 L 446 132" fill="none" stroke="#a8a29e" stroke-width="3.5" class="pipe-flow" />
+            <text x="355" y="122" fill="#d6d3d1" font-size="9" font-weight="bold" text-anchor="middle">تصريف الرمال والرواسب</text>
+          </svg>
+        `
+      },
+      h2s: {
+        tag: 'الغازات الحمضية • H2S & CO2',
+        title: 'كبريتيد الهيدروجين وثاني أكسيد الكربون',
+        desc: 'غازات حمضية تسبب تآكلاً حاداً وتسمماً خطيراً وتستدعي تحلية قبل النقل أو التكرير.',
+        unit: 'وحدات التحلية بالأمين وعملية كلاوس',
+        principle: 'الامتصاص الكيميائي والاستعادة الحرارية',
+        process: 'يُمتص H2S وCO2 في محلول الأمين داخل برج تلامس معاكس، ثم يُحوّل الكبريت عبر عملية كلاوس إلى منتج صناعي صلب.',
+        risk: 'سمية عالية وتآكل إجهادي وتلوث بيئي.',
+        diagram: `
+          <svg viewBox="0 0 460 140" class="w-full h-auto">
+            <rect x="135" y="18" width="90" height="104" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+            <line x1="146" y1="48" x2="214" y2="48" stroke="#475569" stroke-width="2" />
+            <line x1="146" y1="74" x2="214" y2="74" stroke="#475569" stroke-width="2" />
+            <line x1="146" y1="100" x2="214" y2="100" stroke="#475569" stroke-width="2" />
+            <path d="M 12 104 L 135 104" fill="none" stroke="#f87171" stroke-width="3.5" class="pipe-flow" />
+            <text x="68" y="94" fill="#fca5a5" font-size="9" font-weight="bold" text-anchor="middle">غاز حامضي (H2S)</text>
+            <path d="M 225 32 L 448 32" fill="none" stroke="#34d399" stroke-width="3.5" class="pipe-flow" />
+            <text x="345" y="22" fill="#6ee7b7" font-size="9" font-weight="bold" text-anchor="middle">غاز محلى (Sweet Gas)</text>
+            <rect x="295" y="76" width="138" height="44" rx="10" fill="#1c1917" stroke="#facc15" stroke-width="1.5" />
+            <text x="364" y="102" fill="#fde047" font-size="9.5" font-weight="bold" text-anchor="middle">Claus ← كبريت صلب</text>
+          </svg>
+        `
+      },
+      metals: {
+        tag: 'شوائب دقيقة • Metals & Salts',
+        title: 'المعادن النزرة والأملاح',
+        desc: 'أملاح الكلوريدات الذائبة في الماء ومعادن الفاناديوم والنيكل المرتبطة بالجزيئات الثقيلة.',
+        unit: 'وحدة إزالة الأملاح الكهربائية (Desalter)',
+        principle: 'الغسل بالماء العذب والدمج الكهربائي',
+        process: 'يُحقن ماء غسيل عذب لإذابة الأملاح، ثم يدمج مجال كهربائي عالي الجهد القطرات المالحة لترسيبها قبل الفرن.',
+        risk: 'تكوّن أحماض وتسمم العوامل المساعدة في المصفاة.',
+        diagram: `
+          <svg viewBox="0 0 460 140" class="w-full h-auto">
+            <path d="M 12 68 L 96 68" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <path d="M 56 122 L 56 68" fill="none" stroke="#38bdf8" stroke-width="3" class="pipe-flow" />
+            <text x="56" y="135" fill="#7dd3fc" font-size="8.5" font-weight="bold" text-anchor="middle">ماء غسيل</text>
+            <rect x="96" y="24" width="248" height="92" rx="20" fill="#111827" stroke="#38bdf8" stroke-width="2" />
+            <line x1="130" y1="54" x2="310" y2="54" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6 6" />
+            <line x1="130" y1="84" x2="310" y2="84" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 6" />
+            <text x="220" y="43" fill="#fef08a" font-size="9.5" font-weight="bold" text-anchor="middle">مجال كهربائي عالي الجهد (AC/DC)</text>
+            <text x="220" y="106" fill="#a5f3fc" font-size="9" font-weight="bold" text-anchor="middle">ترسيب الكلوريدات والماء</text>
+            <path d="M 344 56 L 448 56" fill="none" stroke="#34d399" stroke-width="4" class="pipe-flow" />
+            <text x="404" y="44" fill="#6ee7b7" font-size="8.5" font-weight="bold" text-anchor="middle">خام منخفض الملح</text>
+          </svg>
+        `
+      }
+    };
+
+    function renderAssocMaterial(key) {
+      const m = assocData[key] || assocData.gas;
+      document.getElementById('mat-tag').textContent = m.tag;
+      document.getElementById('mat-title').textContent = m.title;
+      document.getElementById('mat-desc').textContent = m.desc;
+      document.getElementById('mat-unit').textContent = m.unit;
+      document.getElementById('mat-principle').textContent = m.principle;
+      document.getElementById('mat-diagram').innerHTML = m.diagram;
+      document.getElementById('mat-process').textContent = m.process;
+      document.getElementById('mat-risk').textContent = m.risk;
+    }
+
+    document.querySelectorAll('#assoc-tabs .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#assoc-tabs .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderAssocMaterial(btn.dataset.mat);
+      });
+    });
+    renderAssocMaterial('gas');
+
+    // 7. Chapter 4: Wellhead interactive components
+    const whData = {
+      gauge: {
+        title: 'مقياس الضغط والحرارة (P/T Gauge)',
+        desc: 'يراقب ضغط رأس البئر وحرارة التيار لحظياً لتنبيه المشغلين لأي تغير مفاجئ في المكمن أو انسداد في خطوط الجريان.'
+      },
+      gate: {
+        title: 'صمامات البوابة الرئيسية (Master Gate Valves)',
+        desc: 'تُستخدم لفتح وإغلاق البئر بالكامل أثناء التشغيل العادي أو الصيانة الطارئة وعزل المكمن بأمان.'
+      },
+      choke: {
+        title: 'صمام الخنق (Choke Valve)',
+        desc: 'ينظم معدل الجريان ويخفض الضغط قبل خطوط التجميع، مما يمنع تآكل الأنابيب ويحافظ على استقرار المكمن ومنع إنتاج الرمال.'
+      }
+    };
+
+    document.querySelectorAll('[data-wh]').forEach(el => {
+      el.addEventListener('click', () => {
+        const item = whData[el.dataset.wh];
+        if (!item) return;
+        document.getElementById('wh-title').textContent = item.title;
+        document.getElementById('wh-desc').textContent = item.desc;
+      });
+    });
+
+    // 8. Chapter 8: Distillation tower
+    const cutData = {
+      lpg: {
+        title: 'غازات (LPG)',
+        temp: 'أقل من 25°C',
+        carbon: 'C1 – C4',
+        desc: 'تتصاعد أخف الجزيئات الهيدروكربونية إلى قمة البرج الباردة، وتُسَال بالضغط لسهولة النقل والاستخدام.',
+        uses: ['التدفئة والطهي المنزلي', 'لقيم أولي للبتروكيماويات', 'وقود بديل نظيف للمركبات', 'القطع واللحام الصناعي'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="34" y="34" width="84" height="96" rx="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <rect x="38" y="64" width="76" height="62" rx="18" fill="rgba(56,189,248,0.35)" />
+            <text x="76" y="98" fill="#e0f2fe" font-size="11" font-weight="bold" text-anchor="middle">LPG</text>
+            <path d="M 118 80 L 210 80" fill="none" stroke="#38bdf8" stroke-width="4" class="pipe-flow" />
+            <rect x="210" y="42" width="136" height="76" rx="14" fill="#111827" stroke="#f59e0b" stroke-width="2" />
+            <path d="M 248 118 Q 278 82 308 118" fill="rgba(245,158,11,0.45)" />
+            <path d="M 262 114 Q 278 94 294 114" fill="#fde047" />
+            <text x="278" y="64" fill="#fde68a" font-size="10" font-weight="bold" text-anchor="middle">شعلة احتراق نظيفة</text>
+            <path d="M 346 80 L 420 80" fill="none" stroke="#fbbf24" stroke-width="3" class="pipe-flow" />
+            <rect x="424" y="36" width="104" height="84" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="1.8" />
+            <text x="476" y="72" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">طهي وتدفئة</text>
+            <text x="476" y="94" fill="#cbd5e1" font-size="9" text-anchor="middle">إيثيلين • بوليمر</text>
+          </svg>
+        `
+      },
+      naphtha: {
+        title: 'نافثا (Naphtha)',
+        temp: '40 – 110°C',
+        carbon: 'C5 – C8',
+        desc: 'مقطف خفيف جداً يشكّل المادة الخام الأساسية لوحدات تكسير الإيثيلين لإنتاج البلاستيك والمطاط.',
+        uses: ['تصنيع البلاستيك والبوليمرات', 'مذيبات صناعية', 'لقيم لوحدات الإصلاح الحفزي', 'رفع رقم الأوكتان'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="28" y="34" width="122" height="86" rx="14" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+            <text x="89" y="72" fill="#67e8f9" font-size="11" font-weight="bold" text-anchor="middle">تكسير بالبخار</text>
+            <text x="89" y="92" fill="#cbd5e1" font-size="9" text-anchor="middle">Steam Cracker</text>
+            <path d="M 150 77 L 238 77" fill="none" stroke="#22d3ee" stroke-width="4" class="pipe-flow" />
+            <circle cx="272" cy="77" r="34" fill="#111827" stroke="#38bdf8" stroke-width="2" />
+            <text x="272" y="81" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">C2H4</text>
+            <path d="M 306 77 L 392 77" fill="none" stroke="#34d399" stroke-width="4" class="pipe-flow" />
+            <rect x="396" y="34" width="136" height="86" rx="14" fill="#0f172a" stroke="#34d399" stroke-width="1.8" />
+            <text x="464" y="70" fill="#6ee7b7" font-size="10" font-weight="bold" text-anchor="middle">بلاستيك وحاويات</text>
+            <text x="464" y="92" fill="#cbd5e1" font-size="9" text-anchor="middle">مطاط • ألياف</text>
+          </svg>
+        `
+      },
+      gasoline: {
+        title: 'بنزين / جازولين (Gasoline)',
+        temp: '70 – 180°C',
+        carbon: 'C5 – C12',
+        desc: 'الوقود الأشهر لمحركات الاحتراق الداخلي في السيارات، يتميز بسرعة اشتعاله وكثافة طاقته.',
+        uses: ['وقود السيارات والمركبات الخفيفة', 'الدراجات النارية والقوارب', 'معدات الحدائق والمولدات', 'خلطات الوقود عالية الأوكتان'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="34" y="32" width="150" height="92" rx="16" fill="#0f172a" stroke="#34d399" stroke-width="2" />
+            <rect x="52" y="54" width="44" height="52" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+            <rect x="56" y="84" width="36" height="18" fill="#34d399" class="liquid-wave" style="--wave-speed:2.5s;" />
+            <circle cx="136" cy="78" r="24" fill="#111827" stroke="#f59e0b" stroke-width="2" />
+            <polygon points="136,64 128,82 138,82 133,96 146,76 136,76" fill="#fde047" />
+            <path d="M 184 78 L 320 78" fill="none" stroke="#34d399" stroke-width="4" class="pipe-flow" />
+            <rect x="326" y="34" width="200" height="88" rx="18" fill="#111827" stroke="#64748b" stroke-width="2" />
+            <circle cx="384" cy="108" r="18" fill="#020617" stroke="#94a3b8" stroke-width="3" />
+            <circle cx="478" cy="108" r="18" fill="#020617" stroke="#94a3b8" stroke-width="3" />
+            <text x="426" y="68" fill="#a7f3d0" font-size="11" font-weight="bold" text-anchor="middle">محرك احتراق داخلي</text>
+          </svg>
+        `
+      },
+      kerosene: {
+        title: 'كيروسين ووقود طائرات',
+        temp: '150 – 250°C',
+        carbon: 'C10 – C16',
+        desc: 'يتميز بثبات حراري ممتاز ومقاومة عالية للتجمد في طبقات الجو العليا، مثالي للطيران النفاث.',
+        uses: ['وقود الطائرات التجارية (Jet A-1)', 'التدفئة والإنارة', 'وقود الصواريخ (RP-1)', 'مذيبات صناعية'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="28" y="34" width="136" height="86" rx="14" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+            <text x="96" y="72" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">Jet A-1</text>
+            <text x="96" y="92" fill="#cbd5e1" font-size="9" text-anchor="middle">مقاوم للتجمد</text>
+            <path d="M 164 77 L 268 77" fill="none" stroke="#facc15" stroke-width="4" class="pipe-flow" />
+            <path d="M 278 77 L 430 48 L 526 77 L 430 106 L 404 77 L 336 116 L 352 77 Z" fill="rgba(250,204,21,0.22)" stroke="#fde047" stroke-width="2" />
+            <text x="434" y="81" fill="#fef9c3" font-size="10" font-weight="bold" text-anchor="middle">محرك نفاث</text>
+          </svg>
+        `
+      },
+      diesel: {
+        title: 'ديزل / سولار (Diesel)',
+        temp: '250 – 340°C',
+        carbon: 'C14 – C20',
+        desc: 'عصب النقل الثقيل والطاقة؛ يمنح عزماً عالياً واقتصادية أفضل في محركات الاشتعال بالانضغاط.',
+        uses: ['الشاحنات والحافلات والقطارات', 'مولدات الطاقة الكهربائية', 'السفن والمعدات الزراعية', 'الآليات الثقيلة'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="28" y="36" width="128" height="84" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+            <text x="92" y="74" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">اشتعال بالضغط</text>
+            <text x="92" y="94" fill="#cbd5e1" font-size="9" text-anchor="middle">عزم مرتفع</text>
+            <path d="M 156 78 L 246 78" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <rect x="252" y="42" width="160" height="68" rx="10" fill="#111827" stroke="#fbbf24" stroke-width="2" />
+            <rect x="412" y="60" width="52" height="50" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+            <circle cx="296" cy="116" r="16" fill="#020617" stroke="#cbd5e1" stroke-width="3" />
+            <circle cx="378" cy="116" r="16" fill="#020617" stroke="#cbd5e1" stroke-width="3" />
+            <circle cx="440" cy="116" r="16" fill="#020617" stroke="#cbd5e1" stroke-width="3" />
+            <text x="332" y="80" fill="#fef3c7" font-size="11" font-weight="bold" text-anchor="middle">شاحنة ونقل ثقيل</text>
+          </svg>
+        `
+      },
+      lube: {
+        title: 'زيوت تشحيم (برج التقطير الفراغي)',
+        temp: '300 – 350°C',
+        carbon: 'C20 – C35',
+        desc: 'مقطفات لزجة تُفصل تحت تفريغ جزئي لحماية المحركات وتقليل الاحتكاك والتآكل.',
+        uses: ['زيوت محركات السيارات', 'الشحوم الصناعية', 'الزيوت الهيدروليكية', 'شمع البارافين'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="28" y="34" width="136" height="86" rx="14" fill="#0f172a" stroke="#fb923c" stroke-width="2" />
+            <text x="96" y="72" fill="#fdba74" font-size="11" font-weight="bold" text-anchor="middle">تقطير فراغي</text>
+            <text x="96" y="92" fill="#cbd5e1" font-size="9" text-anchor="middle">Vacuum Base Oil</text>
+            <path d="M 164 77 L 266 77" fill="none" stroke="#fb923c" stroke-width="4" class="pipe-flow" />
+            <circle cx="332" cy="77" r="34" fill="#111827" stroke="#fb923c" stroke-width="2.5" stroke-dasharray="10 6" />
+            <circle cx="332" cy="77" r="14" fill="#ea580c" opacity="0.65" />
+            <path d="M 366 77 L 424 77" fill="none" stroke="#fb923c" stroke-width="3.5" class="pipe-flow" />
+            <rect x="428" y="38" width="104" height="78" rx="12" fill="#0f172a" stroke="#fdba74" stroke-width="1.8" />
+            <text x="480" y="74" fill="#ffedd5" font-size="10" font-weight="bold" text-anchor="middle">تقليل الاحتكاك</text>
+            <text x="480" y="94" fill="#cbd5e1" font-size="9" text-anchor="middle">زيوت وشحوم</text>
+          </svg>
+        `
+      },
+      mazut: {
+        title: 'مازوت (Fuel Oil)',
+        temp: '340 – 370°C',
+        carbon: 'C30 – C50',
+        desc: 'وقود ثقيل داكن يُستخدم في محطات توليد الكهرباء الكبيرة والسفن العملاقة والأفران الصناعية.',
+        uses: ['وقود السفن البحرية العملاقة', 'محطات توليد الكهرباء', 'الأفران الصناعية', 'لقيم لوحدات التكسير'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="28" y="34" width="128" height="86" rx="14" fill="#0f172a" stroke="#f87171" stroke-width="2" />
+            <text x="92" y="72" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">وقود ثقيل</text>
+            <text x="92" y="92" fill="#cbd5e1" font-size="9" text-anchor="middle">تسخين مسبق</text>
+            <path d="M 156 86 L 246 86" fill="none" stroke="#f87171" stroke-width="5" class="pipe-flow" />
+            <path d="M 238 98 L 516 98 L 486 128 L 268 128 Z" fill="#111827" stroke="#f87171" stroke-width="2" />
+            <rect x="330" y="52" width="110" height="46" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+            <text x="385" y="80" fill="#fee2e2" font-size="10" font-weight="bold" text-anchor="middle">سفن ومحطات</text>
+          </svg>
+        `
+      },
+      asphalt: {
+        title: 'أسفلت / قار (برج التقطير الفراغي)',
+        temp: '350°C+',
+        carbon: 'C50+',
+        desc: 'أثقل متبقيات التقطير، شبه صلب عند الحرارة العادية ويمتاز بقدرة عالية على الالتصاق والعزل المائي.',
+        uses: ['رصف الطرق ومدارج المطارات', 'العزل المائي للأسطح', 'تغليف أنابيب النفط', 'مواد البناء العازلة'],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="28" y="34" width="136" height="86" rx="14" fill="#1c1917" stroke="#ef4444" stroke-width="2" />
+            <text x="96" y="72" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">بقايا فراغية</text>
+            <text x="96" y="92" fill="#d6d3d1" font-size="9" text-anchor="middle">Bitumen C50+</text>
+            <path d="M 164 88 L 246 88" fill="none" stroke="#ef4444" stroke-width="5" class="pipe-flow" />
+            <rect x="252" y="74" width="276" height="46" rx="8" fill="#18181b" stroke="#52525b" stroke-width="2" />
+            <line x1="274" y1="97" x2="506" y2="97" stroke="#facc15" stroke-width="3.5" stroke-dasharray="18 14" />
+            <text x="390" y="60" fill="#fecaca" font-size="10" font-weight="bold" text-anchor="middle">رصف الطرق وعزل مائي</text>
+          </svg>
+        `
+      }
+    };
+
+    function renderDistillationCut(key) {
+      const c = cutData[key] || cutData.lpg;
+      document.getElementById('cut-title').textContent = c.title;
+      document.getElementById('cut-temp').textContent = `درجة الغليان: ${c.temp}`;
+      document.getElementById('cut-carbon').textContent = `ذرات الكربون: ${c.carbon}`;
+      document.getElementById('cut-diagram').innerHTML = c.diagram;
+      document.getElementById('cut-desc').textContent = c.desc;
+      document.getElementById('cut-uses').innerHTML = c.uses.map(u => `<div class="bg-white/5 border border-white/5 rounded-xl p-3">${u}</div>`).join('');
+    }
+
+    document.querySelectorAll('#tower-trays .tower-tray').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#tower-trays .tower-tray').forEach(b => b.classList.remove('active-tray'));
+        btn.classList.add('active-tray');
+        renderDistillationCut(btn.dataset.cut);
+      });
+    });
+    renderDistillationCut('lpg');
+
+    // 9. Chapter 9: Barrel journey steps
+    const barrelSteps = [
+      {
+        badge: 'المرحلة 01 • Extraction & Wellhead',
+        title: 'الاستخراج والرفع إلى السطح',
+        desc: 'يُستخرج النفط إما بالتدفق الطبيعي أو عبر الرفع الصناعي (ESP / Gas Lift)، ويمر عبر صمامات رأس البئر للتحكم في التدفق والأمان.',
+        metric: 'ESP / Gas Lift • BOP',
+        mechanism: [
+          'تقييم ضغط المكمن وتحديد ما إذا كان التدفق طبيعياً أو يحتاج رفعاً صناعياً.',
+          'رفع المزيج عبر أنابيب الإنتاج وتمريره بصمامات الأمان ورأس البئر.',
+          'تنظيم معدل التدفق عبر صمام الخنق (Choke) لحماية خطوط التجميع.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="0" y="108" width="560" height="47" fill="#1c140e" />
+            <rect x="148" y="34" width="26" height="106" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5" />
+            <line x1="161" y1="138" x2="161" y2="28" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <rect x="134" y="20" width="54" height="24" rx="6" fill="#b45309" stroke="#fde68a" stroke-width="1.5" />
+            <path d="M 188 32 L 430 32" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <circle cx="315" cy="32" r="14" fill="#d97706" stroke="#fde68a" stroke-width="1.5" />
+            <text x="315" y="64" fill="#fbbf24" font-size="9.5" font-weight="bold" text-anchor="middle">Choke + P/T</text>
+            <text x="488" y="36" fill="#38bdf8" font-size="10" font-weight="bold" text-anchor="middle">خط التجميع</text>
+          </svg>
+        `
+      },
+      {
+        badge: 'المرحلة 02 • 3-Phase Separation',
+        title: 'الفصل الأولي للأطوار الثلاثة',
+        desc: 'يُفصل الغاز في الأعلى، والنفط في الوسط، والماء المالح والرمال في الأسفل داخل عازلة أفقية.',
+        metric: 'Gas / Oil / Water',
+        mechanism: [
+          'اصطدام المزيج بصفيحة كسر الزخم لتهدئة السرعة ومنع الرغوة.',
+          'تصاعد الغاز عبر مصائد الرذاذ وترسيب الماء والرمال في القاع.',
+          'سحب النفط الخام من الطبقة الوسطى نحو مرحلة المعالجة التالية.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="115" y="24" width="330" height="106" rx="44" fill="#0f172a" stroke="#64748b" stroke-width="2" />
+            <rect x="125" y="32" width="310" height="28" rx="18" fill="rgba(56,189,248,0.28)" />
+            <rect x="125" y="60" width="310" height="36" fill="rgba(245,158,11,0.62)" />
+            <rect x="125" y="96" width="310" height="26" rx="16" fill="rgba(6,182,212,0.52)" />
+            <text x="280" y="50" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">غاز مصاحب</text>
+            <text x="280" y="82" fill="#07080a" font-size="10.5" font-weight="bold" text-anchor="middle">نفط خام</text>
+            <text x="280" y="113" fill="#cffafe" font-size="9.5" font-weight="bold" text-anchor="middle">ماء مالح + رواسب</text>
+          </svg>
+        `
+      },
+      {
+        badge: 'المرحلة 03 • Dehydration & Desalting',
+        title: 'نزع الماء والأملاح (Desalter)',
+        desc: 'غسل الخام بماء عذب ودمج قطرات الماء المالحة كهربائياً لحماية الأنابيب والمصافي.',
+        metric: 'Salt < 10 PTB',
+        mechanism: [
+          'تسخين الخام لتقليل اللزوجة وحقن ماء غسيل عذب لإذابة الأملاح.',
+          'تطبيق مجال كهربائي عالي الجهد لدمج القطرات الدقيقة.',
+          'تصريف الماء المالح من القاع وإرسال الخام النظيف للتثبيت.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="110" y="28" width="340" height="98" rx="24" fill="#111827" stroke="#38bdf8" stroke-width="2" />
+            <line x1="150" y1="62" x2="410" y2="62" stroke="#fde047" stroke-width="2.5" stroke-dasharray="8 6" />
+            <line x1="150" y1="94" x2="410" y2="94" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6" />
+            <text x="280" y="50" fill="#fef08a" font-size="10.5" font-weight="bold" text-anchor="middle">شبكة الجهد العالي (Electrostatic Coalescence)</text>
+            <text x="280" y="114" fill="#a5f3fc" font-size="9.5" font-weight="bold" text-anchor="middle">ترسيب الكلوريدات والماء المتبقي</text>
+          </svg>
+        `
+      },
+      {
+        badge: 'المرحلة 04 • Stabilization',
+        title: 'التثبيت وإزالة الغازات الخفيفة',
+        desc: 'خفض ضغط التبخير لإخراج الغازات المتبقية وضمان استقرار الخام أثناء التخزين والشحن.',
+        metric: 'RVP Controlled',
+        mechanism: [
+          'إدخال الخام إلى برج أو وعاء تثبيت بضغط مضبوط.',
+          'تحرير الهيدروكربونات الخفيفة المتبقية وتوجيهها لخطوط الغاز.',
+          'الحصول على خام مستقر منخفض الضغط البخاري (RVP).'
+        ],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="225" y="18" width="110" height="120" rx="18" fill="#0f172a" stroke="#f59e0b" stroke-width="2" />
+            <path d="M 280 18 L 280 6 L 460 6" fill="none" stroke="#38bdf8" stroke-width="3.5" class="pipe-flow" />
+            <text x="415" y="22" fill="#7dd3fc" font-size="9.5" font-weight="bold" text-anchor="middle">غازات خفيفة</text>
+            <path d="M 100 112 L 225 112" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <path d="M 335 112 L 465 112" fill="none" stroke="#34d399" stroke-width="4" class="pipe-flow" />
+            <text x="415" y="100" fill="#6ee7b7" font-size="9.5" font-weight="bold" text-anchor="middle">خام مستقر</text>
+          </svg>
+        `
+      },
+      {
+        badge: 'المرحلة 05 • Custody Transfer',
+        title: 'النقل بالأنابيب والقياس الدقيق',
+        desc: 'ضخ الخام عبر خطوط محكومة بعدادات قياس الحجم والكثافة والحرارة لتوثيق كل برميل.',
+        metric: 'Coriolis / Meter',
+        mechanism: [
+          'ضخ الخام عبر محطات ضخ وصمامات عزل آلية.',
+          'قياس التدفق والكثافة ودرجة الحرارة بدقة تجارية (LACT Unit).',
+          'تسجيل الكميات الصافية للمشتري أو المصفاة.'
+        ],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <path d="M 40 82 L 520 82" fill="none" stroke="#334155" stroke-width="18" stroke-linecap="round" />
+            <path d="M 40 82 L 520 82" fill="none" stroke="#f59e0b" stroke-width="4.5" class="pipe-flow" />
+            <rect x="225" y="46" width="110" height="72" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2" />
+            <text x="280" y="78" fill="#bae6fd" font-size="10.5" font-weight="bold" text-anchor="middle">عداد قياس</text>
+            <text x="280" y="98" fill="#fde68a" font-size="9" font-mono text-anchor="middle">API • T • bbl</text>
+          </svg>
+        `
+      },
+      {
+        badge: 'المرحلة 06 • Storage & Barrel',
+        title: 'التخزين والتعبئة في البرميل القياسي',
+        desc: 'حفظ الخام في خزانات ذات أسقف عائمة وتصديره أو تسعيره بالبرميل الأزرق (158.987 لتر).',
+        metric: '42 US Gal / bbl',
+        mechanism: [
+          'تخزين الخام في صهاريج بسقف عائم وأختام محيطية لتقليل الفاقد التبخري.',
+          'أخذ عينات مخبرية لتأكيد درجة API ونسبة الكبريت قبل التحميل.',
+          'تسعير الشحنات وتداولها عالمياً بوحدة البرميل القياسي (bbl).'
+        ],
+        diagram: `
+          <svg viewBox="0 0 560 155" class="w-full h-auto">
+            <rect x="65" y="24" width="245" height="112" rx="6" fill="#0f172a" stroke="#94a3b8" stroke-width="2.5" />
+            <rect x="68" y="82" width="239" height="51" fill="rgba(217,119,6,0.68)" />
+            <rect x="68" y="70" width="239" height="12" fill="#38bdf8" />
+            <text x="187" y="54" fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">سقف عائم (تقليل التبخر)</text>
+            <path d="M 310 105 L 405 105" fill="none" stroke="#f59e0b" stroke-width="4" class="pipe-flow" />
+            <rect x="415" y="34" width="88" height="102" rx="12" fill="#0284c7" stroke="#7dd3fc" stroke-width="2.5" />
+            <line x1="411" y1="62" x2="507" y2="62" stroke="#bae6fd" stroke-width="4" />
+            <line x1="411" y1="108" x2="507" y2="108" stroke="#bae6fd" stroke-width="4" />
+            <text x="459" y="88" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">1 bbl</text>
+            <text x="459" y="101" fill="#e0f2fe" font-size="8" text-anchor="middle">158.987 L</text>
+          </svg>
+        `
+      }
+    ];
+
+    function renderBarrelStep(index) {
+      const s = barrelSteps[index] || barrelSteps[0];
+      document.getElementById('step-badge').textContent = s.badge;
+      document.getElementById('step-title').textContent = s.title;
+      document.getElementById('step-diagram').innerHTML = s.diagram;
+      document.getElementById('step-desc').textContent = s.desc;
+      document.getElementById('step-metric').textContent = s.metric;
+      document.getElementById('step-mechanism').innerHTML = s.mechanism
+        .map(line => `<li>${line}</li>`)
+        .join('');
+    }
+
+    document.querySelectorAll('#barrel-steps .pipe-step').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#barrel-steps .pipe-step').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderBarrelStep(Number(btn.dataset.step));
+      });
+    });
+    renderBarrelStep(0);
+
+    const fobEl = document.getElementById('econ-fob');
+    const freightEl = document.getElementById('econ-freight');
+    const diffEl = document.getElementById('econ-diff');
+    function updateEcon() {
+      const fob = Number(fobEl.value);
+      const freight = Number(freightEl.value);
+      const diff = Number(diffEl.value);
+      const total = Math.max(10, fob + freight + diff);
+      const span = Math.max(1, total);
+      const fobW = Math.max(24, (fob / span) * 628);
+      const freightW = Math.max(16, (freight / span) * 628);
+      const diffW = Math.max(12, 628 - fobW - freightW);
+      const svgFob = document.getElementById('econ-svg-fob');
+      const svgFreight = document.getElementById('econ-svg-freight');
+      const svgDiff = document.getElementById('econ-svg-diff');
+      if (svgFob && svgFreight && svgDiff) {
+        svgFob.setAttribute('width', fobW.toFixed(1));
+        svgFreight.setAttribute('x', (6 + fobW).toFixed(1));
+        svgFreight.setAttribute('width', freightW.toFixed(1));
+        svgDiff.setAttribute('x', (8 + fobW + freightW).toFixed(1));
+        svgDiff.setAttribute('width', Math.max(8, diffW).toFixed(1));
+      }
+      document.getElementById('econ-fob-val').textContent = `$${fob.toFixed(1)}`;
+      document.getElementById('econ-freight-val').textContent = `$${freight.toFixed(1)}`;
+      document.getElementById('econ-diff-val').textContent = `${diff >= 0 ? '+' : ''}$${diff.toFixed(1)}`;
+      document.getElementById('econ-total').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('econ-liter').textContent = `$${(total / 158.987).toFixed(2)}`;
+      document.getElementById('econ-cargo').textContent = `$${total.toFixed(1)}M`;
+    }
+    [fobEl, freightEl, diffEl].forEach(el => el.addEventListener('input', updateEcon));
+    updateEcon();
+
+    // 10. Chapter 10: Global rankings
+    const rankData = {
+      reserves: [
+        { name: 'فنزويلا', value: '303 مليار برميل', pct: 100, color: 'from-amber-400 to-amber-600', hex: '#f59e0b', badge: 'barrel' },
+        { name: 'المملكة العربية السعودية', value: '267 مليار برميل', pct: 88, color: 'from-amber-400 to-amber-600', hex: '#fbbf24', badge: 'barrel' },
+        { name: 'إيران', value: '208 مليار برميل', pct: 69, color: 'from-sky-400 to-sky-600', hex: '#0ea5e9', badge: 'rig' },
+        { name: 'كندا', value: '163 مليار برميل', pct: 54, color: 'from-sky-400 to-sky-600', hex: '#38bdf8', badge: 'rig' },
+        { name: 'العراق', value: '145 مليار برميل', pct: 48, color: 'from-emerald-400 to-emerald-600', hex: '#10b981', badge: 'drop' },
+        { name: 'الإمارات العربية المتحدة', value: '113 مليار برميل', pct: 37, color: 'from-emerald-400 to-emerald-600', hex: '#34d399', badge: 'drop' },
+        { name: 'الكويت', value: '101 مليار برميل', pct: 33, color: 'from-cyan-400 to-cyan-600', hex: '#06b6d4', badge: 'drop' },
+        { name: 'روسيا', value: '80 مليار برميل', pct: 26, color: 'from-cyan-400 to-cyan-600', hex: '#22d3ee', badge: 'rig' }
+      ],
+      production: [
+        { name: 'الولايات المتحدة', value: '~13.2 مليون برميل/يوم', pct: 100, color: 'from-sky-400 to-sky-600', hex: '#0ea5e9', badge: 'rig' },
+        { name: 'المملكة العربية السعودية', value: '~10.0 مليون برميل/يوم', pct: 76, color: 'from-amber-400 to-amber-600', hex: '#f59e0b', badge: 'barrel' },
+        { name: 'روسيا', value: '~9.5 مليون برميل/يوم', pct: 72, color: 'from-amber-400 to-amber-600', hex: '#fbbf24', badge: 'rig' },
+        { name: 'كندا', value: '~5.0 مليون برميل/يوم', pct: 38, color: 'from-emerald-400 to-emerald-600', hex: '#10b981', badge: 'drop' },
+        { name: 'العراق', value: '~4.3 مليون برميل/يوم', pct: 33, color: 'from-emerald-400 to-emerald-600', hex: '#34d399', badge: 'drop' },
+        { name: 'الصين', value: '~4.2 مليون برميل/يوم', pct: 32, color: 'from-cyan-400 to-cyan-600', hex: '#06b6d4', badge: 'barrel' },
+        { name: 'الإمارات العربية المتحدة', value: '~3.4 مليون برميل/يوم', pct: 26, color: 'from-cyan-400 to-cyan-600', hex: '#22d3ee', badge: 'drop' },
+        { name: 'البرازيل', value: '~3.4 مليون برميل/يوم', pct: 26, color: 'from-indigo-400 to-indigo-600', hex: '#6366f1', badge: 'rig' }
+      ],
+      best: [
+        { name: 'خام تابيس (Tapis - ماليزيا)', value: 'API 45.2° • كبريت 0.03%', pct: 100, color: 'from-yellow-300 to-amber-500', hex: '#fde047', badge: 'drop' },
+        { name: 'خام كوا إيبو (Qua Iboe - نيجيريا)', value: 'API 36°–38° • كبريت 0.1%', pct: 88, color: 'from-amber-400 to-amber-600', hex: '#f59e0b', badge: 'drop' },
+        { name: 'خام بوني لايت (Bonny Light - نيجيريا)', value: 'API 34.5° • كبريت 0.14%', pct: 84, color: 'from-amber-400 to-amber-600', hex: '#fbbf24', badge: 'drop' },
+        { name: 'خام غرب تكساس (WTI - أمريكا)', value: 'API 39.6° • كبريت 0.24%', pct: 82, color: 'from-sky-400 to-sky-600', hex: '#38bdf8', badge: 'barrel' },
+        { name: 'خام برنت (Brent - بحر الشمال)', value: 'API 38.3° • كبريت 0.37%', pct: 78, color: 'from-cyan-400 to-cyan-600', hex: '#22d3ee', badge: 'barrel' }
+      ]
+    };
+
+    function getRankBadgeSvg(type, hex) {
+      if (type === 'barrel') {
+        return `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="${hex}" stroke-width="2"><rect x="6" y="3" width="12" height="18" rx="3"/><line x1="5" y1="8" x2="19" y2="8"/><line x1="5" y1="16" x2="19" y2="16"/></svg>`;
+      }
+      if (type === 'rig') {
+        return `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" stroke="${hex}" stroke-width="2"><path d="M12 3L6 21M12 3l6 18M8 14h8M4 21h16"/></svg>`;
+      }
+      return `<svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="${hex}"><path d="M12 3c3.5 4.8 6 8.2 6 11.4a6 6 0 0 1-12 0C6 11.2 8.5 7.8 12 3z"/></svg>`;
+    }
+
+    function renderRankChart(key, items) {
+      const svg = document.getElementById('rank-svg-chart');
+      if (!svg) return;
+      const top = items.slice(0, 5);
+      const titles = {
+        reserves: 'مخطط أعمدة الاحتياطي المؤكد (SVG)',
+        production: 'مخطط الإنتاج اليومي التقريبي (SVG)',
+        best: 'مؤشر جودة الخامات عالمياً (SVG)'
+      };
+      document.getElementById('rank-chart-title').textContent = titles[key] || 'مخطط المقارنة البصري (SVG)';
+      document.getElementById('rank-chart-sub').textContent = `TOP ${top.length}`;
+
+      const colW = 92;
+      const gap = 28;
+      const startX = 26;
+      const baseY = 128;
+      const maxH = 88;
+
+      const bars = top.map((it, i) => {
+        const h = Math.max(14, (it.pct / 100) * maxH);
+        const x = startX + i * (colW + gap);
+        const y = baseY - h;
+        const shortName = it.name.split('(')[0].replace('المملكة العربية السعودية', 'السعودية').replace('الإمارات العربية المتحدة', 'الإمارات').trim();
+        return `
+          <g>
+            <rect x="${x}" y="${baseY - maxH}" width="${colW}" height="${maxH}" rx="10" fill="rgba(255,255,255,0.04)" />
+            <rect x="${x}" y="${y}" width="${colW}" height="${h}" rx="10" fill="${it.hex}" opacity="0.88" />
+            <text x="${x + colW / 2}" y="${y - 7}" fill="#fef3c7" font-size="10" font-weight="bold" text-anchor="middle">${it.pct}%</text>
+            <text x="${x + colW / 2}" y="148" fill="#cbd5e1" font-size="10" text-anchor="middle">${shortName}</text>
+          </g>
+        `;
+      }).join('');
+
+      svg.innerHTML = `
+        <line x1="16" y1="${baseY}" x2="624" y2="${baseY}" stroke="rgba(255,255,255,0.16)" stroke-width="1.5" />
+        ${bars}
+      `;
+    }
+
+    function renderRanks(key) {
+      const container = document.getElementById('rank-content');
+      const items = rankData[key];
+      renderRankChart(key, items);
+      container.innerHTML = items.map((item, idx) => `
+        <div class="bg-white/[0.03] border border-white/5 rounded-2xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 text-sm">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-lg bg-white/10 text-amber-300 font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+              ${getRankBadgeSvg(item.badge, item.hex)}
+              <span class="font-bold text-white">${item.name}</span>
+            </div>
+            <span class="font-mono text-xs sm:text-sm text-amber-300 font-bold">${item.value}</span>
+          </div>
+          <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden">
+            <div class="rank-bar-fill h-full rounded-full bg-gradient-to-l ${item.color}" data-pct="${item.pct}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          container.querySelectorAll('.rank-bar-fill').forEach(bar => {
+            bar.style.width = `${bar.dataset.pct}%`;
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll('#rank-tabs .pill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#rank-tabs .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderRanks(btn.dataset.rank);
+      });
+    });
+    renderRanks('reserves');
+
+    // 11. Engineering self-check quiz
+    const quizData = [
+      { q: 'ما المادة العضوية الوسيطة التي تتكون قبل نافذة النفط الحرارية؟', opts: ['الكيروجين (Kerogen)', 'الأسفلتين', 'البنزين'], ans: 0 },
+      { q: 'ما وظيفة صمام الخنق (Choke Valve) على شجرة الميلاد؟', opts: ['تنظيم معدل الجريان وخفض الضغط', 'إزالة الكبريت كيميائياً', 'تسخين الخام إلى 350°C'], ans: 0 },
+      { q: 'أين تُعالج البقايا الثقيلة لإنتاج زيوت الأساس والأسفلت؟', opts: ['برج التقطير الفراغي', 'فاصل الغاز الأولي', 'خزان السقف العائم'], ans: 0 },
+      { q: 'كم تبلغ السعة القياسية للبرميل النفطي الأمريكي؟', opts: ['42 جالون (158.987 لتر)', '100 جالون (378 لتر)', '25 جالون (94 لتر)'], ans: 0 },
+      { q: 'ما الهدف الأساسي من وحدة إزالة الأملاح الكهربائية (Desalter)؟', opts: ['حماية المبادلات وأبراج التقطير من التآكل', 'رفع رقم الأوكتان للبنزين', 'تسييل غاز الميثان'], ans: 0 }
+    ];
+
+    const quizContainer = document.getElementById('quiz-questions');
+    quizContainer.innerHTML = quizData.map((item, qi) => `
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-4">
+        <div class="font-bold text-sm sm:text-base text-white mb-3">${qi + 1}. ${item.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          ${item.opts.map((opt, oi) => `
+            <label class="flex items-center gap-2 bg-black/35 border border-white/10 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm cursor-pointer hover:border-amber-400/50">
+              <input type="radio" name="q${qi}" value="${oi}" class="accent-amber-400" />
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    document.getElementById('quiz-submit').addEventListener('click', () => {
+      let score = 0;
+      quizData.forEach((item, qi) => {
+        const chosen = document.querySelector(`input[name="q${qi}"]:checked`);
+        if (chosen && Number(chosen.value) === item.ans) score++;
+      });
+      document.getElementById('quiz-result').textContent = `نتيجتك: ${score} من ${quizData.length} (${Math.round((score / quizData.length) * 100)}%)`;
+    });
+  </script>
+</body>
+</html>
